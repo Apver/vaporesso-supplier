@@ -1,0 +1,1145 @@
+.product-vibe-pro {
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* —— KV：对齐设计 1920×720 —— */
+  &-kv {
+    &.ui-v4-kv {
+      height: 720px;
+    }
+
+    .ui-v4-kv__image {
+      height: 720px;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    .ui-v4-kv-content {
+      width: min(1120px, calc(100% - 80px));
+      color: #000;
+
+      &__title {
+        margin-bottom: 20px;
+        font-family: 'DinExp-Bold', sans-serif;
+        font-size: 72px;
+        line-height: 79px;
+      }
+
+      &__slogan {
+        font-family: 'DinExp', sans-serif;
+        font-size: 30px;
+        line-height: 31px;
+      }
+    }
+
+    @media screen and (max-width: 1450px) {
+      &.ui-v4-kv {
+        height: 576px;
+      }
+
+      .ui-v4-kv-content {
+        &__title {
+          font-size: 58px;
+        }
+
+        &__slogan {
+          font-size: 24px;
+        }
+      }
+    }
+
+    @media screen and (max-width: 1023px) {
+      &.ui-v4-kv {
+        height: 12rem;
+      }
+
+      .ui-v4-kv-content {
+        width: 100%;
+        top: unset;
+        bottom: 1.2rem;
+        transform: translateX(-50%);
+        text-align: left;
+        padding: 0 0.4rem;
+        box-sizing: border-box;
+
+        &__title {
+          margin-bottom: 0.12rem;
+          font-size: 0.56rem;
+          line-height: 1.1;
+        }
+
+        &__slogan {
+          font-size: 0.32rem;
+          line-height: 1.2;
+        }
+      }
+    }
+  }
+
+  /* —— Brief：标题 → 图 → 文案 → Watch —— */
+  &-brief {
+    padding: 100px 0 60px;
+    background: #fff;
+
+    &.ui-v4-brief {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 100px 0 70px;
+    }
+
+    .ui-v4-brief__title {
+      max-width: 586px;
+      margin: 0 auto;
+      padding: 0 20px;
+      text-align: center;
+      font-family: 'DinExp-Bold', sans-serif;
+      font-size: 32px;
+      line-height: 36px;
+      color: #000;
+      -webkit-text-fill-color: #000;
+      background: none;
+    }
+
+    .ui-v4-brief__media {
+      display: block;
+      width: 980px;
+      margin: 40px auto 0;
+      border-radius: 0;
+    }
+
+    .ui-v4-brief__description {
+      max-width: 664px;
+      margin: 40px auto 0;
+      text-align: center;
+      font-family: 'DinExp', sans-serif;
+      font-size: 14px;
+      line-height: 18px;
+      color: #000;
+    }
+
+    .ui-v4-brief__button {
+      margin: 32px auto 0;
+    }
+
+    @media screen and (max-width: 1450px) {
+      padding: 80px 0 48px;
+
+      .ui-v4-brief__title {
+        font-size: 30px;
+      }
+
+      .ui-v4-brief__media {
+        width: 784px;
+      }
+    }
+
+    @media screen and (max-width: 1023px) {
+      &.ui-v4-brief {
+        padding: 1.2rem 0 0.8rem;
+      }
+
+      .ui-v4-brief__title {
+        width: auto;
+        font-size: 0.4rem;
+        line-height: 0.52rem;
+      }
+
+      .ui-v4-brief__media {
+        width: calc(100% - 0.8rem);
+        margin-top: 0.56rem;
+      }
+
+      .ui-v4-brief__description {
+        width: auto;
+        margin-top: 0.48rem;
+        font-size: 0.28rem;
+        line-height: 0.42rem;
+      }
+    }
+  }
+
+  /* —— Sales bento：6 独立切图 —— */
+  &-sales {
+    background: #f5f5f5;
+    padding: 120px 0 150px;
+
+    &-inner {
+      width: 980px;
+      max-width: calc(100% - 40px);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 400fr 280fr 280fr;
+      grid-template-rows: 244fr 250fr 236fr;
+      gap: 10px;
+      /* 设计稿：顶行 BOOST | DUAL(跨中右)；下方 Capacity 跨两行 + Pod/Compat + Adaptive */
+      grid-template-areas:
+        'boost dual dual'
+        'capacity pod adaptive'
+        'capacity compat adaptive';
+    }
+
+    &-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0;
+
+      &__img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      &--capacity {
+        grid-area: capacity;
+      }
+
+      &--dual {
+        grid-area: dual;
+      }
+
+      &--adaptive {
+        grid-area: adaptive;
+      }
+
+      &--boost {
+        grid-area: boost;
+      }
+
+      &--pod {
+        grid-area: pod;
+      }
+
+      &--compat {
+        grid-area: compat;
+      }
+    }
+
+    @media screen and (max-width: 1450px) {
+      padding: 32px 0 64px;
+
+      &-inner {
+        width: 784px;
+      }
+    }
+
+    @media screen and (max-width: 1023px) {
+      padding: 0.4rem 0 1rem;
+
+      &-inner {
+        width: calc(100% - 0.6rem);
+        max-width: none;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        grid-template-areas:
+          'boost dual'
+          'capacity capacity'
+          'pod compat'
+          'adaptive adaptive';
+        gap: 0.16rem;
+      }
+
+      &-item {
+        min-height: 3.2rem;
+
+        &--capacity,
+        &--dual,
+        &--adaptive {
+          min-height: 4rem;
+        }
+      }
+    }
+  }
+
+  /* —— Battery：标题/文案 HTML + 独立视觉图 —— */
+  &-battery {
+    background: linear-gradient(165deg, #9DFEE7 0%, #DFFEFF 53.85%, #BFFAFF 100%), #FFFFFF;
+    padding: 100px 0 40px;
+    text-align: center;
+
+    &__inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    &__title {
+      margin: 0;
+      font-family: 'DinExp-Bold', sans-serif;
+      font-size: 48px;
+      line-height: 48px;
+      color: #000;
+    }
+
+    &__desc {
+      margin: 16px 0 0;
+      font-family: 'DinExp', sans-serif;
+      font-size: 16px;
+      line-height: 21px;
+      color: #000;
+    }
+
+    &__visual {
+      display: block;
+      width: min(980px, 100%);
+      margin: 48px auto 0;
+      height: auto;
+    }
+
+    &__note {
+      margin: 28px 0 0;
+      font-family: 'DinExp', sans-serif;
+      font-size: 12px;
+      color: rgba(0, 0, 0, 0.35);
+    }
+
+    @media screen and (max-width: 1023px) {
+      padding: 1.2rem 0 1rem;
+
+      &__title {
+        font-size: 0.48rem;
+      }
+
+      &__desc {
+        margin-top: 0.16rem;
+        font-size: 0.28rem;
+      }
+
+      &__visual {
+        margin-top: 0.48rem;
+      }
+    }
+  }
+
+  /* —— Dual Mesh —— */
+  &-dual {
+    background: #fff;
+    padding: 150px 0;
+    text-align: center;
+
+    &__inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    &__logo {
+      display: block;
+      width: 152px;
+      margin: 0 auto;
+      height: 54px;
+    }
+
+    &__title {
+      margin: 28px 0 0;
+      font-family: 'DinExp-Bold', sans-serif;
+      font-size: 48px;
+      line-height: 48px;
+      color: #000;
+    }
+
+    &__desc {
+      margin: 16px auto 0;
+      font-family: 'DinExp', sans-serif;
+      font-size: 16px;
+      color: #000;
+    }
+
+    &__cards {
+      display: flex;
+      gap: 20px;
+      margin-top: 48px;
+    }
+
+    &__card {
+      flex: 1;
+      overflow: hidden;
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    }
+
+    &__note {
+      margin: 32px 0 0;
+      font-family: 'DinExp', sans-serif;
+      font-size: 14px;
+      line-height: 18px;
+      color: rgba(0, 0, 0, 0.5);
+    }
+
+    @media screen and (max-width: 1023px) {
+      padding: 1.2rem 0 1rem;
+
+      &__logo {
+        width: 2.4rem;
+      }
+
+      &__title {
+        font-size: 0.48rem;
+      }
+
+      &__desc {
+        font-size: 0.28rem;
+      }
+
+      &__cards {
+        flex-direction: column;
+        gap: 0.24rem;
+        margin-top: 0.48rem;
+      }
+    }
+  }
+
+  /* —— Precision —— */
+  &-precision {
+    background: #f5f5f5;
+    padding: 100px 0 150px;
+    text-align: center;
+
+    &__inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    &__title {
+      margin: 0;
+      font-family: 'DinExp-Bold', sans-serif;
+      font-size: 48px;
+      line-height: 48px;
+      color: #000;
+    }
+
+    &__desc {
+      margin: 16px 0 0;
+      font-family: 'DinExp', sans-serif;
+      font-size: 16px;
+      color: #000;
+    }
+
+    &__cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+      text-align: left;
+    }
+
+    &__card {
+      background: #fff;
+      padding: 28px 24px 0;
+      overflow: hidden;
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-top: 16px;
+      }
+    }
+
+    &__card-title {
+      margin: 0;
+      font-family: 'DinExp-Bold', sans-serif;
+      font-size: 14px;
+      line-height: 14px;
+      color: #000;
+    }
+
+    @media screen and (max-width: 1023px) {
+      padding: 1.2rem 0 1rem;
+
+      &__title {
+        font-size: 0.48rem;
+      }
+
+      &__desc {
+        font-size: 0.28rem;
+      }
+
+      &__cards {
+        grid-template-columns: 1fr;
+        gap: 0.24rem;
+        margin-top: 0.48rem;
+      }
+
+      &__card {
+        padding: 0.32rem 0.28rem 0;
+      }
+
+      &__card-title {
+        font-size: 0.32rem;
+      }
+    }
+  }
+
+  /* —— Pods —— */
+  &-pods {
+    background: #000;
+    padding: 100px 0 120px;
+    text-align: center;
+    color: #fff;
+
+    &__inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    &__title {
+      margin: 0;
+      font-family: 'DinExp-Bold', sans-serif;
+      font-size: 48px;
+      line-height: 50px;
+    }
+
+    &__desc {
+      margin: 14px auto 0;
+      max-width: 640px;
+      font-family: 'DinExp', sans-serif;
+      font-size: 16px;
+    }
+
+    &__cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+    }
+
+    &__card {
+      background: #fff;
+      color: #000;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    &__card-media {
+      position: relative;
+      padding: 36px 20px 20px;
+      background: #f5f5f5;
+      flex: 1;
+
+      img {
+        display: block;
+        width: 55%;
+        margin: 0 auto;
+        height: auto;
+      }
+    }
+
+    &__badge {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #e10600;
+      font-family: 'DinExp-Bold', sans-serif;
+      font-size: 14px;
+    }
+
+    &__ohm {
+      margin: 30px 0 0;
+      font-family: 'DinExp-Bold', sans-serif;
+      font-size: 32px;
+      line-height: 32px;
+    }
+
+    &__note {
+      margin: 8px 0 0;
+      font-family: 'DinExp', sans-serif;
+      font-size: 16px;
+      color: rgba(0, 0, 0, 0.5);
+    }
+
+    &__modes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #BAF8FF;
+
+      >div {
+        padding: 22px 37px;
+        text-align: center;
+
+        &:first-child {
+          border-right: 1px solid #000;
+        }
+
+        span {
+          display: block;
+          font-family: 'DinExp', sans-serif;
+          font-size: 20px;
+          color: rgba(0, 0, 0, 0.5);
+          line-height: 23px;
+          margin-bottom: 12px;
+        }
+
+        strong {
+          font-family: 'DinExp-Bold', sans-serif;
+          font-size: 28px;
+          color: #000000;
+          line-height: 32px;
+        }
+      }
+    }
+
+    &__footnote {
+      margin: 32px 0 0;
+      font-family: 'DinExp', sans-serif;
+      font-size: 14px;
+      line-height: 18px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    @media screen and (max-width: 1023px) {
+      padding: 1.2rem 0 1rem;
+
+      &__title {
+        font-size: 0.48rem;
+      }
+
+      &__desc {
+        font-size: 0.28rem;
+      }
+
+      &__cards {
+        grid-template-columns: 1fr;
+        gap: 0.24rem;
+        margin-top: 0.48rem;
+      }
+
+      &__ohm {
+        font-size: 0.44rem;
+      }
+    }
+  }
+
+  /* —— Themes —— */
+  &-themes {
+    background: #fff;
+    padding: 150px 0 150px;
+    text-align: center;
+
+    &__inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    &__title {
+      margin: 0;
+      font-family: 'DinExp-Bold', sans-serif;
+      font-size: 48px;
+      line-height: 48px;
+      color: #000;
+    }
+
+    &__desc {
+      margin: 20px auto 0;
+      max-width: 728px;
+      font-family: 'DinExp', sans-serif;
+      font-size: 16px;
+      color: #000;
+    }
+
+    &__media {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 14px;
+      margin-top: 40px;
+      align-items: stretch;
+    }
+
+    &__device {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #f5f5f5;
+    }
+
+    &__list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    &__thumb {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #f5f5f5;
+      flex: 1;
+      object-fit: contain;
+    }
+
+    @media screen and (max-width: 1023px) {
+      padding: 1.2rem 0 1rem;
+
+      &__title {
+        font-size: 0.48rem;
+      }
+
+      &__desc {
+        font-size: 0.28rem;
+      }
+
+      &__media {
+        grid-template-columns: 1fr;
+        margin-top: 0.48rem;
+      }
+
+      &__list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.16rem;
+      }
+    }
+  }
+
+  /* —— Details —— */
+  &-details {
+    background: #f5f5f5;
+    padding: 100px 0 120px;
+    text-align: center;
+
+    &__inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    &__title {
+      margin: 0;
+      font-family: 'DinExp-Bold', sans-serif;
+      font-size: 48px;
+      line-height: 48px;
+      color: #000;
+    }
+
+    &__cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+      text-align: left;
+    }
+
+    &__card {
+      background: #fff;
+      padding: 30px 50px 0;
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-top: 12px;
+      }
+    }
+
+    &__card-title {
+      margin: 0;
+      font-family: 'DinExp-Bold', sans-serif;
+      font-size: 20px;
+      line-height: 26px;
+      color: #000;
+    }
+
+    &__card-desc {
+      margin: 8px 0 0;
+      font-family: 'DinExp', sans-serif;
+      font-size: 16px;
+      color: #000;
+    }
+
+    @media screen and (max-width: 1023px) {
+      padding: 1.2rem 0 1rem;
+
+      &__title {
+        font-size: 0.48rem;
+      }
+
+      &__cards {
+        grid-template-columns: 1fr;
+        gap: 0.24rem;
+        margin-top: 0.48rem;
+      }
+
+      &__card-title {
+        font-size: 0.32rem;
+      }
+    }
+  }
+
+  /* —— One Button：对齐 XROS 6 Interact 动画结构 —— */
+  &-operation {
+    position: relative;
+    width: 100%;
+    height: 950px;
+    padding-top: 150px;
+    background: linear-gradient(180deg, #E2FFF1 0%, #EFFBFF 100%);
+
+    &__stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    &__copy {
+      position: absolute;
+      left: max(40px, calc((100% - 1120px) / 2));
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: min(360px, 28vw);
+      pointer-events: none;
+    }
+
+    &__title {
+      margin: 0;
+      font-family: 'DinExp-Bold', sans-serif;
+      font-size: 48px;
+      line-height: 48px;
+      color: #000;
+    }
+
+    &__desc {
+      margin: 20px 0 0;
+      font-family: 'DinExp', sans-serif;
+      font-size: 16px;
+      line-height: 21px;
+      color: #000;
+    }
+
+    &__device {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 180px;
+      height: 784px;
+      z-index: 3;
+      pointer-events: none;
+
+      img {
+        display: block;
+        width: 180px;
+        height: 784px;
+      }
+    }
+
+    &__panel-hid {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      z-index: 4;
+    }
+
+    &__panel {
+      position: absolute;
+      left: 58%;
+      /* 卡片图中心对齐设备屏幕；勿用 transform，避免与 GSAP x 冲突 */
+      top: calc(50% - 150px);
+      will-change: transform;
+    }
+
+    &__list {
+      display: flex;
+      gap: 44px;
+    }
+
+    &__item {
+      flex-shrink: 0;
+      width: 128px;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    &__card {
+      text-align: center;
+      position: relative;
+      opacity: 0;
+      transform: translate(25%) translateZ(-60px) rotateY(90deg) scale(0.5);
+      transform-origin: right center;
+      transition:
+        transform 0.8s cubic-bezier(0.19, 1, 0.22, 1) var(--delay, 0s),
+        opacity 0.2s cubic-bezier(0.165, 0.84, 0.44, 1) calc(var(--delay, 0s) + 0.2s);
+    }
+
+    &.enter-active &__card {
+      opacity: 1;
+      transform: translate(0) translateZ(0) rotateY(0) scale(1);
+    }
+
+    &__card-pic {
+      width: 128px;
+      height: 138px;
+      margin: 0 auto;
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+    }
+
+    &__card-title {
+      margin: 24px 0 0;
+      color: #000;
+      text-align: center;
+      font-family: 'DinExp-Bold', sans-serif;
+      font-size: 18px;
+      line-height: 23px;
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    &__clicks {
+      margin-top: 12px;
+      display: flex;
+      border-radius: 60px;
+      border: 1px solid rgba(23, 63, 137, 0.2);
+      background: rgba(255, 255, 255, 0.4);
+      padding: 5px 14px;
+      align-items: center;
+      gap: 8px;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    &__click-ico {
+      width: 20px;
+      flex-shrink: 0;
+
+      img {
+        display: block;
+        width: 20px;
+        height: 26px;
+      }
+    }
+
+    &__click-cnt {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    &__click-txt {
+      color: #173f89;
+      font-family: 'DinExp', sans-serif;
+      font-size: 16px;
+      line-height: 18px;
+    }
+
+    &__click-num {
+      color: #0077cc;
+      font-family: 'DinExp-Bold', sans-serif;
+      font-size: 18px;
+      line-height: 23px;
+    }
+
+    &__card-note {
+      margin: 56px 0 0;
+      color: #173F89;
+      font-family: 'DinExp', sans-serif;
+      font-size: 14px;
+      line-height: 16px;
+      white-space: nowrap;
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+        opacity 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    &__item.is-active &__card-title {
+      transform: scale(0);
+    }
+
+    &__item.is-active &__clicks {
+      transform: translateX(-50%) scale(0);
+    }
+
+    &__item.is-active &__card-note {
+      transform: scale(0);
+      opacity: 0;
+    }
+
+    @media screen and (max-width: 1450px) {
+      &__title {
+        font-size: 40px;
+      }
+
+      &__device {
+        width: 180px;
+      }
+
+      &__panel {
+        left: 56%;
+      }
+
+      &__list {
+        gap: 44px;
+      }
+
+      &__item,
+      &__card-pic {
+        width: 112px;
+      }
+
+      &__card-pic {
+        height: 112px;
+      }
+    }
+
+    @media screen and (max-width: 1023px) {
+      height: calc(100vh - var(--vibe-pro-op-pin-top, 0.88rem));
+
+      &__copy {
+        left: 0.4rem;
+        right: 0.4rem;
+        top: 1.2rem;
+        transform: none;
+        width: auto;
+      }
+
+      &__title {
+        font-size: 0.48rem;
+        line-height: 1.15;
+      }
+
+      &__desc {
+        margin-top: 0.16rem;
+        font-size: 0.28rem;
+      }
+
+      &__device {
+        width: 2.8rem;
+        left: 0.7rem;
+        top: 38%;
+        transform: none;
+      }
+
+      &__panel {
+        left: 4.2rem;
+        top: 38%;
+        transform: none;
+        height: auto;
+        display: flex;
+        align-items: center;
+      }
+
+      &__list {
+        gap: 1.1rem;
+      }
+
+      &__item,
+      &__card-pic {
+        width: 1.6rem;
+      }
+
+      &__card-pic {
+        height: 1.6rem;
+      }
+
+      &__card-title {
+        margin-top: 0.2rem;
+        font-size: 0.24rem;
+      }
+
+      &__clicks {
+        margin-top: 0.1rem;
+        border-radius: 0.8rem;
+        padding: 0.06rem 0.18rem;
+        gap: 0.1rem;
+      }
+
+      &__click-ico {
+        width: 0.32rem;
+      }
+
+      &__click-txt {
+        font-size: 0.22rem;
+      }
+
+      &__click-num {
+        font-size: 0.24rem;
+      }
+
+      &__card-note {
+        margin-top: 0.72rem;
+        font-size: 0.2rem;
+      }
+
+      &__panel-hid {
+        align-items: flex-start;
+      }
+    }
+  }
+
+  /* —— EndProduct —— */
+  &-end-product {
+    &.ui-v4-end-product {
+      padding: 120px 0 150px;
+    }
+
+    .ui-v4-end-product-title {
+      margin-bottom: 20px;
+    }
+
+    .ui-v4-end-product-img {
+      width: 340px;
+      height: 480px;
+      margin: 0 auto;
+    }
+
+    .ui-v4-end-product-sales-list {
+      max-width: 920px;
+      gap: 12px;
+    }
+
+    .ui-v4-end-product-sales-item {
+      border-color: rgba(0, 0, 0, 0.18);
+      color: #444;
+    }
+
+    .ui-v4-end-product-btn {
+      margin-top: 32px;
+      border-radius: 0;
+    }
+
+    @media screen and (max-width: 1450px) {
+      .ui-v4-end-product-img {
+        width: 160px;
+      }
+    }
+
+    @media screen and (max-width: 1023px) {
+      &.ui-v4-end-product {
+        padding: 1.2rem 0.24rem 2rem;
+      }
+
+      .ui-v4-end-product-img {
+        width: 2.8rem;
+        max-width: none;
+        margin-bottom: 0.48rem;
+      }
+    }
+  }
+}

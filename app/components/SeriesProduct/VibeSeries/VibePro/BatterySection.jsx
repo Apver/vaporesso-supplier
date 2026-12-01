@@ -1,0 +1,24 @@
+import {VIBE_PRO_ASSETS} from './constants';
+
+export function BatterySection() {
+  return (
+    <section className="product-vibe-pro-battery">
+      <div className="product-vibe-pro-battery__inner">
+        <h2 className="product-vibe-pro-battery__title to-top">
+          More Vape, Fewer Interruptions
+        </h2>
+        <p className="product-vibe-pro-battery__desc to-top">
+          4.5ml for all-day Flavor, 2400mAh for all-week Power
+        </p>
+        <img
+          className="product-vibe-pro-battery__visual to-top"
+          src={VIBE_PRO_ASSETS.batteryVisual}
+          alt=""
+        />
+        <p className="product-vibe-pro-battery__note to-top">
+          *The data is based on testing results from VAPORESSO LAB
+        </p>
+      </div>
+    </section>
+  );
+}

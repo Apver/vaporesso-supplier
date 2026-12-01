@@ -40,6 +40,10 @@ import {
   VastPodLayout,
   VastPodProductSpecData,
 } from '~/components/SeriesProduct/VastSeries/VastPod';
+import {
+  VibeProLayout,
+  VibeProProductSpecData,
+} from '~/components/SeriesProduct/VibeSeries/VibePro';
 /** 不展示 ProductNav / SpecSection / Product3DViewer 的 template 值 */
 export const SERIES_PRODUCT_NO_NAV_TEMPLATES = [];
 
@@ -101,6 +105,7 @@ export const SERIES_PRODUCT_SPEC_DATA_IN_JS = [
   'armour-g2',
   'vast',
   'vast-pod',
+  'vibe-pro',
 ];
 
 /** template → 硬编码 Spec 数据（见各产品目录 languageText.js） */
@@ -115,6 +120,7 @@ export const SERIES_PRODUCT_SPEC_DATA_BY_TEMPLATE = {
   'armour-g2': ArmourG2ProductSpecData,
   vast: VastProductSpecData,
   'vast-pod': VastPodProductSpecData,
+  'vibe-pro': VibeProProductSpecData,
 };
 
 /**
@@ -178,6 +184,12 @@ export const SERIES_PRODUCT_LAYOUT_ENTRIES = {
     Layout: VastPodLayout,
     specElementId: 'check-specs-vast-pod',
     navName: 'VAST POD',
+    show3DExhibit: false,
+  },
+  'vibe-pro': {
+    Layout: VibeProLayout,
+    specElementId: 'check-specs-vibe-pro',
+    navName: 'VIBE PRO',
     show3DExhibit: false,
   },
 };

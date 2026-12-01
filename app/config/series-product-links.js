@@ -9,20 +9,28 @@ import armourOctaStyles from '~/styles/series-product/armour-octa.scss?url';
 import armourG2Styles from '~/styles/series-product/armour-g2.scss?url';
 import vastStyles from '~/styles/series-product/vast.scss?url';
 import vastPodStyles from '~/styles/series-product/vast-pod.scss?url';
+import vibeProStyles from '~/styles/series-product/vibe-pro.scss?url';
 
 /** URL / Shopify handle → template（metafield 缺失时的回退） */
 export const SERIES_PRODUCT_HANDLE_TEMPLATE_MAP = {
   xros6: 'xros6',
   'xros6-mini': 'xros6-mini',
+  'vibe-pro': 'vibe-pro',
 };
 
 /**
  * 将 Shopify metafield / handle 解析出的 template 规范化为布局与样式表键。
+ * Metaobject 里有时会填展示名（如 "VIBE PRO"），统一成 slug（vibe-pro）。
  * @param {string | null | undefined} template
  */
 export function normalizeSeriesProductTemplate(template) {
   if (!template) return null;
-  return SERIES_PRODUCT_HANDLE_TEMPLATE_MAP[template] ?? template;
+  const mapped = SERIES_PRODUCT_HANDLE_TEMPLATE_MAP[template] ?? template;
+  const slug = String(mapped)
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, '-');
+  return SERIES_PRODUCT_HANDLE_TEMPLATE_MAP[slug] ?? slug;
 }
 
 /**
@@ -86,7 +94,8 @@ const SERIES_PRODUCT_STYLESHEETS_BY_TEMPLATE = {
   'armour-octa': [productStyles, uiV4Styles, armourOctaStyles],
   'armour-g2': [productStyles, uiV4Styles, armourG2Styles],
   vast: [productStyles, uiV4Styles, vastStyles],
-  'vast-pod': [productStyles, uiV4Styles, vastPodStyles]
+  'vast-pod': [productStyles, uiV4Styles, vastPodStyles],
+  'vibe-pro': [productStyles, uiV4Styles, vibeProStyles],
 };
 
 function hrefsToStylesheetDescriptors(hrefs) {
