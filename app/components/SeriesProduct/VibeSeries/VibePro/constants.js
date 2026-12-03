@@ -80,7 +80,7 @@ export const VIBE_PRO_ASSETS = {
 };
 
 export const VIBE_PRO_BRIEF = {
-  title: 'Advanced Pod System with Sustained Power And Refined Flavor',
+  title: 'Advanced Pod System with Sustained Power and Refined Flavor',
   desc: 'Featuring a 2400mAh battery, VIBE PRO grants you an uninterrupted vaping freedom, from first puff to final draw. Integrated Dual Mesh technology ensures every puff is deeply satisfying, enhanced by BOOST/ECO modes with adaptive power up to 45W. With full pod compatibility and a premium aluminum body, it combines pro-level performance with sophisticated design.',
   btnText: 'Watch the video',
   btnLink: '#',

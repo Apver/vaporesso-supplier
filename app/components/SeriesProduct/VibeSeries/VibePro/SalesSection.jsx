@@ -4,7 +4,13 @@ const TILES = [
   {
     id: 'capacity',
     className: 'product-vibe-pro-sales-item--capacity',
-    title: '4.5ml Capacity, 2400mAh Battery',
+    title: (
+      <>
+        4.5ML CAPACITY,
+        <br />
+        2400MAH BATTERY
+      </>
+    ),
     imgPc: () => VIBE_PRO_ASSETS.salesCapacity,
     imgMob: () => VIBE_PRO_ASSETS.salesCapacityMob,
   },
@@ -19,7 +25,7 @@ const TILES = [
   {
     id: 'adaptive',
     className: 'product-vibe-pro-sales-item--adaptive',
-    title: 'Adaptive Power',
+    title: 'ADAPTIVE POWER',
     desc: 'Up to 45W',
     icon: () => VIBE_PRO_ASSETS.salesAdaptiveIcon,
     imgPc: () => VIBE_PRO_ASSETS.salesAdaptive,
@@ -32,7 +38,7 @@ const TILES = [
       <>
         BOOST/ECO
         <br />
-        Modes
+        MODES
       </>
     ),
     icon: () => VIBE_PRO_ASSETS.salesBoostIcon,
@@ -42,8 +48,8 @@ const TILES = [
   {
     id: 'pod',
     className: 'product-vibe-pro-sales-item--pod',
-    title: 'New 0.6Ω Pod',
-    desc: 'exclusive to vibe pro',
+    title: 'NEW 0.6Ω POD',
+    desc: 'Exclusive to VIBE PRO',
     imgPc: () => VIBE_PRO_ASSETS.salesPod,
     imgMob: () => VIBE_PRO_ASSETS.salesPodMob,
   },
@@ -52,9 +58,9 @@ const TILES = [
     className: 'product-vibe-pro-sales-item--compat',
     title: (
       <>
-        VIBE Series Pods
+        VIBE SERIES PODS
         <br />
-        Compatible
+        COMPATIBLE
       </>
     ),
     imgPc: () => VIBE_PRO_ASSETS.salesCompat,

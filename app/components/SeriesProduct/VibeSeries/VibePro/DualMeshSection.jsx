@@ -34,7 +34,7 @@ export function DualMeshSection() {
           More Flavor, Fewer Replacements
         </h2>
         <p className="product-vibe-pro-dual__desc to-top">
-          Providing better vapor and fuller sweetness with a long-lasting pod.
+          Providing denser vapor and well-balanced taste with a long-lasting pod.
         </p>
         <div className="product-vibe-pro-dual__cards">
           {CARDS.map((card) => (

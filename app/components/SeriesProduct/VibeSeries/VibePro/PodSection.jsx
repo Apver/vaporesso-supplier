@@ -5,7 +5,7 @@ const PODS = [
     id: '06',
     ohm: '0.6Ω',
     badge: 'NEW',
-    note: 'exclusively compatible with VIBE PRO',
+    note: 'Exclusively compatible with VIBE PRO',
     img: () => VIBE_PRO_ASSETS.pod06,
     eco: '25W, 0.6Ω',
     boost: '45W, 0.3Ω',
@@ -14,15 +14,15 @@ const PODS = [
     id: '08',
     ohm: '0.8Ω',
     img: () => VIBE_PRO_ASSETS.pod08,
-    eco: '15W, 0.8Ω',
-    boost: '28W, 0.6Ω',
+    eco: '20W, 0.8Ω',
+    boost: '30W, 0.6Ω',
   },
   {
     id: '10',
     ohm: '1.0Ω',
     img: () => VIBE_PRO_ASSETS.pod10,
-    eco: '13W, 1.0Ω',
-    boost: '22W, 0.7Ω',
+    eco: '15W, 1.0Ω',
+    boost: '25W, 0.7Ω',
   },
 ];
 

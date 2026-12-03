@@ -5,7 +5,7 @@
     }
 
     .ui-v4-kv__image {
-      height: 720px;
+      height: 100%;
       object-fit: cover;
       object-position: center center;
     }
@@ -27,6 +27,30 @@
         font-family: 'DinExp', sans-serif;
         font-size: 30px;
         line-height: 31px;
+      }
+    }
+
+    /* 与 ui-v4-kv / 其他产品页一致：≤1450 按 0.8 缩放 */
+    @media screen and (max-width: 1450px) {
+      &.ui-v4-kv {
+        height: 576px;
+      }
+
+      .ui-v4-kv-content {
+        top: 264px;
+        bottom: 252px;
+        height: 104px;
+
+        &__title {
+          margin-bottom: 16px;
+          font-size: 58px;
+          line-height: 63px;
+        }
+
+        &__slogan {
+          font-size: 24px;
+          line-height: 25px;
+        }
       }
     }
   }
@@ -431,7 +455,7 @@
     &__card {
       width: 360px;
       height: 520px;
-      padding: 30px 50px 0;
+      padding: 16px 50px 0;
       box-sizing: border-box;
       background-color: #fff;
       background-repeat: no-repeat;
@@ -907,6 +931,94 @@
     &__item.is-active &__card-note {
       transform: scale(0);
       opacity: 0;
+    }
+
+    /* 小屏笔记本：模块总高与产品图按 0.8 缩放 */
+    @media screen and (max-width: 1450px) {
+      height: max(760px, calc(100vh - var(--vibe-pro-op-pin-top, 52px)));
+      padding-top: 120px;
+
+      &__title {
+        font-size: 38px;
+        line-height: 38px;
+      }
+
+      &__desc {
+        margin-top: 16px;
+        font-size: 14px;
+        line-height: 18px;
+      }
+
+      &__device {
+        width: 144px;
+        height: 627px;
+
+        img {
+          width: 144px;
+          height: 627px;
+        }
+      }
+
+      /* 设备半宽 72 + 左边距 40 */
+      &__panel {
+        left: calc(50% + 112px);
+        top: calc(50% - 42px);
+      }
+
+      &__list {
+        gap: 35px;
+      }
+
+      &__item {
+        width: 102px;
+      }
+
+      &__card-pic {
+        width: 102px;
+        height: 110px;
+
+        img {
+          width: 102px;
+          height: 110px;
+        }
+      }
+
+      &__card-title {
+        margin-top: 19px;
+        font-size: 14px;
+        line-height: 18px;
+      }
+
+      &__clicks {
+        margin-top: 10px;
+        padding: 4px 11px;
+        gap: 6px;
+      }
+
+      &__click-ico {
+        width: 16px;
+
+        img {
+          width: 16px;
+          height: 21px;
+        }
+      }
+
+      &__click-txt {
+        font-size: 13px;
+        line-height: 14px;
+      }
+
+      &__click-num {
+        font-size: 14px;
+        line-height: 18px;
+      }
+
+      &__card-note {
+        margin-top: 45px;
+        font-size: 12px;
+        line-height: 14px;
+      }
     }
   }
 

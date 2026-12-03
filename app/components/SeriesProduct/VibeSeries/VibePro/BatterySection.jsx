@@ -14,7 +14,7 @@ export function BatterySection() {
           More Vape, Fewer Interruptions
         </h2>
         <p className="product-vibe-pro-battery__desc to-top">
-          4.5ml for all-day Flavor, 2400mAh for all-week Power
+          4.5ml for all-day flavor, 2400mAh for all-week power.
         </p>
         <p className="product-vibe-pro-battery__note to-top">
           *The data is tested by VAPORESSO LAB.
