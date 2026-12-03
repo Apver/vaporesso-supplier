@@ -4,17 +4,20 @@ const CARDS = [
   {
     id: 'modes',
     title: 'BOOST/ECO Modes',
-    img: () => VIBE_PRO_ASSETS.precision1,
+    videoPc: () => VIBE_PRO_ASSETS.precision1Pc,
+    videoMob: () => VIBE_PRO_ASSETS.precision1Mob,
   },
   {
     id: 'power',
     title: 'Power Adaptive Up to 45W',
-    img: () => VIBE_PRO_ASSETS.precision2,
+    videoPc: () => VIBE_PRO_ASSETS.precision2Pc,
+    videoMob: () => VIBE_PRO_ASSETS.precision2Mob,
   },
   {
     id: 'airflow',
     title: '3-level Airflow Control',
-    img: () => VIBE_PRO_ASSETS.precision3,
+    videoPc: () => VIBE_PRO_ASSETS.precision3Pc,
+    videoMob: () => VIBE_PRO_ASSETS.precision3Mob,
   },
 ];
 
@@ -33,8 +36,23 @@ export function PrecisionSection() {
             <div
               key={card.id}
               className="product-vibe-pro-precision__card to-top"
-              style={{backgroundImage: `url(${card.img()})`}}
             >
+              <video
+                className="product-vibe-pro-precision__video s-hide"
+                src={card.videoPc()}
+                autoPlay
+                muted
+                loop
+                playsInline
+              />
+              <video
+                className="product-vibe-pro-precision__video x-hide"
+                src={card.videoMob()}
+                autoPlay
+                muted
+                loop
+                playsInline
+              />
               <h3 className="product-vibe-pro-precision__card-title">
                 {card.title}
               </h3>

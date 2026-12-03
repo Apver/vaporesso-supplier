@@ -36,9 +36,19 @@ export const VIBE_PRO_ASSETS = {
   dualBoost: vibeProAsset('vibe-pro-05-dual-boost.webp'),
   dualBoostMob: vibeProAsset('vibe-pro-05-dual-boost-mob.webp'),
 
-  precision1: vibeProAsset('vibe-pro-06-1.webp'),
-  precision2: vibeProAsset('vibe-pro-06-2.webp'),
-  precision3: vibeProAsset('vibe-pro-06-3.webp'),
+  /* Precision 三卡视频：1080×1560=PC，1004×1200=Mob */
+  precision1Pc:
+    'https://cdn.shopify.com/videos/c/o/v/f27ad3aedb9842e59594f2b9265077a5.mp4',
+  precision1Mob:
+    'https://cdn.shopify.com/videos/c/o/v/8d2789030356437c9abbcf14e0e50a4d.mp4',
+  precision2Pc:
+    'https://cdn.shopify.com/videos/c/o/v/5a6653c7ff834340a074c896388c07d0.mp4',
+  precision2Mob:
+    'https://cdn.shopify.com/videos/c/o/v/864f4991fb264b739f0b96ea417b7c75.mp4',
+  precision3Pc:
+    'https://cdn.shopify.com/videos/c/o/v/ad66dd54d8f24bb3a8288273aea9370f.mp4',
+  precision3Mob:
+    'https://cdn.shopify.com/videos/c/o/v/e5761c23321741808a764a3ff6289ab8.mp4',
 
   pod06: vibeProAsset('vibe-pro-07-1-pod.webp'),
   pod08: vibeProAsset('vibe-pro-07-2-pod.webp'),
