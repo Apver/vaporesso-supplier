@@ -17,7 +17,7 @@ export function BatterySection() {
           4.5ml for all-day Flavor, 2400mAh for all-week Power
         </p>
         <p className="product-vibe-pro-battery__note to-top">
-          *The data is based on testing results from VAPORESSO LAB
+          *The data is tested by VAPORESSO LAB.
         </p>
       </div>
     </section>

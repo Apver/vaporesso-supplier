@@ -14,15 +14,15 @@ const PODS = [
     id: '08',
     ohm: '0.8Ω',
     img: () => VIBE_PRO_ASSETS.pod08,
-    eco: '18W, 0.8Ω',
-    boost: '30W, 0.4Ω',
+    eco: '15W, 0.8Ω',
+    boost: '28W, 0.6Ω',
   },
   {
     id: '10',
     ohm: '1.0Ω',
     img: () => VIBE_PRO_ASSETS.pod10,
-    eco: '15W, 1.0Ω',
-    boost: '22W, 0.5Ω',
+    eco: '13W, 1.0Ω',
+    boost: '22W, 0.7Ω',
   },
 ];
 

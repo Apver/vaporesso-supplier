@@ -6,7 +6,8 @@ const CARDS = [
     mode: 'ECO MODE',
     highlight: '2X',
     sub: 'Lifespan',
-    img: () => VIBE_PRO_ASSETS.dualEco,
+    imgPc: () => VIBE_PRO_ASSETS.dualEco,
+    imgMob: () => VIBE_PRO_ASSETS.dualEcoMob,
     alt: 'ECO MODE — 2X Lifespan',
   },
   {
@@ -14,7 +15,8 @@ const CARDS = [
     mode: 'BOOST MODE',
     highlight: '2X',
     sub: 'Flavor',
-    img: () => VIBE_PRO_ASSETS.dualBoost,
+    imgPc: () => VIBE_PRO_ASSETS.dualBoost,
+    imgMob: () => VIBE_PRO_ASSETS.dualBoostMob,
     alt: 'BOOST MODE — 2X Flavor',
   },
 ];
@@ -40,7 +42,17 @@ export function DualMeshSection() {
               key={card.id}
               className="product-vibe-pro-dual__card to-top"
             >
-              <img src={card.img()} alt={card.alt} />
+              <picture>
+                <source
+                  media="(max-width: 1023px)"
+                  srcSet={card.imgMob()}
+                />
+                <source
+                  media="(min-width: 1024px)"
+                  srcSet={card.imgPc()}
+                />
+                <img src={card.imgPc()} alt={card.alt} />
+              </picture>
               <span className="product-vibe-pro-dual__card-mode">
                 {card.mode}
               </span>
@@ -52,7 +64,7 @@ export function DualMeshSection() {
           ))}
         </div>
         <p className="product-vibe-pro-dual__note to-top">
-          *The data is based on testing results from VAPORESSO LAB
+          *The data is tested by VAPORESSO LAB.
         </p>
       </div>
     </section>

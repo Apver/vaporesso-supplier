@@ -1,7 +1,7 @@
 export const VIBE_PRO_CDN =
   'https://cdn.shopify.com/s/files/1/0999/4249/8609/files';
 
-export function vibeProAsset(file, version = '1.0') {
+export function vibeProAsset(file, version = '1.1') {
   const v = version ? `?v=${version}` : '';
   return `${VIBE_PRO_CDN}/${file}${v}`;
 }
@@ -32,7 +32,9 @@ export const VIBE_PRO_ASSETS = {
 
   dualLogo: vibeProAsset('vibe-pro-05-dual-logo.svg'),
   dualEco: vibeProAsset('vibe-pro-05-dual-eco.webp'),
+  dualEcoMob: vibeProAsset('vibe-pro-05-dual-eco-mob.webp'),
   dualBoost: vibeProAsset('vibe-pro-05-dual-boost.webp'),
+  dualBoostMob: vibeProAsset('vibe-pro-05-dual-boost-mob.webp'),
 
   precision1: vibeProAsset('vibe-pro-06-1.webp'),
   precision2: vibeProAsset('vibe-pro-06-2.webp'),
