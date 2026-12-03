@@ -1,6 +1,16 @@
+import {Fragment} from 'react';
 import '~/styles/ui-v4/end-product.scss';
+
 export function EndProduct({data, className, onCheckSpecs}) {
-  const {title, subtitle, imgUrl, imgUrlMob, salesList, btnText} = data;
+  const {
+    title,
+    subtitle,
+    imgUrl,
+    imgUrlMob,
+    salesList,
+    salesBreakAfter,
+    btnText,
+  } = data;
   const handleCheckSpecs = () => {
     if (onCheckSpecs) {
       onCheckSpecs();
@@ -25,10 +35,16 @@ export function EndProduct({data, className, onCheckSpecs}) {
       )}
       {salesList && (
         <div className="ui-v4-end-product-sales-list to-top">
-          {salesList.map((sale) => (
-            <div className="ui-v4-end-product-sales-item" key={sale.id}>
-              {sale.text}
-            </div>
+          {salesList.map((sale, index) => (
+            <Fragment key={sale.id}>
+              {salesBreakAfter != null && index === salesBreakAfter ? (
+                <i
+                  className="ui-v4-end-product-sales-break"
+                  aria-hidden="true"
+                />
+              ) : null}
+              <div className="ui-v4-end-product-sales-item">{sale.text}</div>
+            </Fragment>
           ))}
         </div>
       )}

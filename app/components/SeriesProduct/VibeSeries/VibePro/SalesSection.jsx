@@ -5,40 +5,60 @@ const TILES = [
     id: 'capacity',
     className: 'product-vibe-pro-sales-item--capacity',
     title: '4.5ml Capacity, 2400mAh Battery',
-    img: () => VIBE_PRO_ASSETS.salesCapacity,
+    imgPc: () => VIBE_PRO_ASSETS.salesCapacity,
+    imgMob: () => VIBE_PRO_ASSETS.salesCapacityMob,
   },
   {
     id: 'dual',
     className: 'product-vibe-pro-sales-item--dual',
     title: 'DUAL MESH',
     desc: '2X Flavor, 2X Lifespan',
-    img: () => VIBE_PRO_ASSETS.salesDual,
+    imgPc: () => VIBE_PRO_ASSETS.salesDual,
+    imgMob: () => VIBE_PRO_ASSETS.salesDualMob,
   },
   {
     id: 'adaptive',
     className: 'product-vibe-pro-sales-item--adaptive',
     title: 'Adaptive Power',
     desc: 'Up to 45W',
-    img: () => VIBE_PRO_ASSETS.salesAdaptive,
+    icon: () => VIBE_PRO_ASSETS.salesAdaptiveIcon,
+    imgPc: () => VIBE_PRO_ASSETS.salesAdaptive,
+    imgMob: () => VIBE_PRO_ASSETS.salesAdaptiveMob,
   },
   {
     id: 'boost',
     className: 'product-vibe-pro-sales-item--boost',
-    title: 'BOOST/ECO Modes',
-    img: () => VIBE_PRO_ASSETS.salesBoost,
+    title: (
+      <>
+        BOOST/ECO
+        <br />
+        Modes
+      </>
+    ),
+    icon: () => VIBE_PRO_ASSETS.salesBoostIcon,
+    imgPc: () => VIBE_PRO_ASSETS.salesBoost,
+    imgMob: () => VIBE_PRO_ASSETS.salesBoostMob,
   },
   {
     id: 'pod',
     className: 'product-vibe-pro-sales-item--pod',
     title: 'New 0.6Ω Pod',
     desc: 'exclusive to vibe pro',
-    img: () => VIBE_PRO_ASSETS.salesPod,
+    imgPc: () => VIBE_PRO_ASSETS.salesPod,
+    imgMob: () => VIBE_PRO_ASSETS.salesPodMob,
   },
   {
     id: 'compat',
     className: 'product-vibe-pro-sales-item--compat',
-    title: 'VIBE Series Pods Compatible',
-    img: () => VIBE_PRO_ASSETS.salesCompat,
+    title: (
+      <>
+        VIBE Series Pods
+        <br />
+        Compatible
+      </>
+    ),
+    imgPc: () => VIBE_PRO_ASSETS.salesCompat,
+    imgMob: () => VIBE_PRO_ASSETS.salesCompatMob,
   },
 ];
 
@@ -51,13 +71,30 @@ export function SalesSection() {
             key={tile.id}
             className={`product-vibe-pro-sales-item ${tile.className} to-top`}
           >
-            <h3 className="sr-only">{tile.title}</h3>
-            {tile.desc ? <p className="sr-only">{tile.desc}</p> : null}
-            <img
-              className="product-vibe-pro-sales-item__img"
-              src={tile.img()}
-              alt=""
-            />
+            <div className="product-vibe-pro-sales-item__cnt">
+              {tile.icon ? (
+                <img
+                  className="product-vibe-pro-sales-item__icon"
+                  src={tile.icon()}
+                  alt=""
+                />
+              ) : null}
+              <h3 className="product-vibe-pro-sales-item__title">
+                {tile.title}
+              </h3>
+              {tile.desc ? (
+                <p className="product-vibe-pro-sales-item__desc">{tile.desc}</p>
+              ) : null}
+            </div>
+            <picture className="product-vibe-pro-sales-item__pic">
+              <source media="(max-width: 1023px)" srcSet={tile.imgMob()} />
+              <source media="(min-width: 1024px)" srcSet={tile.imgPc()} />
+              <img
+                className="product-vibe-pro-sales-item__img"
+                src={tile.imgPc()}
+                alt=""
+              />
+            </picture>
           </div>
         ))}
       </div>

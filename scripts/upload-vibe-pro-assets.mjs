@@ -1,5 +1,5 @@
 /**
- * Upload VIBE PRO split assets to Shopify Files CDN.
+ * Upload VIBE PRO assets from public/vibe-pro to Shopify Files CDN.
  *
  *   $env:SHOPIFY_CLI_TOKEN="..."
  *   node scripts/upload-vibe-pro-assets.mjs
@@ -21,45 +21,29 @@ const SHOP = (process.env.SHOPIFY_SHOP || 'vaporesso-test.myshopify.com').replac
 const TOKEN =
   process.env.SHOPIFY_ADMIN_ACCESS_TOKEN || process.env.SHOPIFY_CLI_TOKEN;
 
-const FILES = [
-  'vibe-pro-01-kv.png',
-  'vibe-pro-02-brief.png',
-  'vibe-pro-03-1-capacity.png',
-  'vibe-pro-03-2-dual.png',
-  'vibe-pro-03-3-adaptive.png',
-  'vibe-pro-03-4-boost.png',
-  'vibe-pro-03-5-pod.png',
-  'vibe-pro-03-6-compat.png',
-  'vibe-pro-04-battery-visual.png',
-  'vibe-pro-05-dual-logo.png',
-  'vibe-pro-05-dual-eco.png',
-  'vibe-pro-05-dual-boost.png',
-  'vibe-pro-06-1.png',
-  'vibe-pro-06-2.png',
-  'vibe-pro-06-3.png',
-  'vibe-pro-07-1-pod.png',
-  'vibe-pro-07-2-pod.png',
-  'vibe-pro-07-3-pod.png',
-  'vibe-pro-08-device.png',
-  'vibe-pro-08-ui-modes.png',
-  'vibe-pro-08-ui-lock.png',
-  'vibe-pro-08-ui-menu.png',
-  'vibe-pro-08-ui-power.png',
-  'vibe-pro-09-themes-device.png',
-  'vibe-pro-09-theme-1.png',
-  'vibe-pro-09-theme-2.png',
-  'vibe-pro-09-theme-3.png',
-  'vibe-pro-09-theme-4.png',
-  'vibe-pro-10-1.png',
-  'vibe-pro-10-2.png',
-  'vibe-pro-10-3.png',
-  'vibe-pro-11-end-device.png',
-];
+const MIME = {
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.svg': 'image/svg+xml',
+  '.gif': 'image/gif',
+};
 
 if (!TOKEN) {
   console.error('Missing SHOPIFY_CLI_TOKEN / SHOPIFY_ADMIN_ACCESS_TOKEN');
   process.exit(1);
 }
+
+if (!fs.existsSync(ASSET_DIR)) {
+  console.error(`Missing ${ASSET_DIR}. Run: node scripts/prepare-vibe-pro-assets.mjs`);
+  process.exit(1);
+}
+
+const FILES = fs
+  .readdirSync(ASSET_DIR)
+  .filter((f) => MIME[path.extname(f).toLowerCase()])
+  .sort();
 
 async function adminGraphql(query, variables) {
   const headers = {'Content-Type': 'application/json'};
@@ -85,12 +69,10 @@ async function adminGraphql(query, variables) {
 
 async function uploadOne(cdnName) {
   const filePath = path.join(ASSET_DIR, cdnName);
-  if (!fs.existsSync(filePath)) {
-    console.warn(`SKIP missing ${cdnName}`);
-    return null;
-  }
   const buf = fs.readFileSync(filePath);
-  const mimeType = 'image/png';
+  const ext = path.extname(cdnName).toLowerCase();
+  const mimeType = MIME[ext] || 'application/octet-stream';
+  const contentType = ext === '.svg' ? 'FILE' : 'IMAGE';
 
   const staged = await adminGraphql(
     `mutation stagedUploadsCreate($input: [StagedUploadInput!]!) {
@@ -120,6 +102,17 @@ async function uploadOne(cdnName) {
   const up = await fetch(target.url, {method: 'POST', body: form});
   if (!up.ok) throw new Error(`upload ${cdnName} ${up.status}`);
 
+  const fileInput = {
+    originalSource: target.resourceUrl,
+    contentType,
+    filename: cdnName,
+    alt: cdnName,
+  };
+  // GENERIC_FILE (svg 等) 不支持 REPLACE
+  if (contentType === 'IMAGE') {
+    fileInput.duplicateResolutionMode = 'REPLACE';
+  }
+
   const created = await adminGraphql(
     `mutation fileCreate($files: [FileCreateInput!]!) {
       fileCreate(files: $files) {
@@ -139,15 +132,7 @@ async function uploadOne(cdnName) {
       }
     }`,
     {
-      files: [
-        {
-          originalSource: target.resourceUrl,
-          contentType: 'IMAGE',
-          filename: cdnName,
-          alt: cdnName,
-          duplicateResolutionMode: 'REPLACE',
-        },
-      ],
+      files: [fileInput],
     },
   );
   if (created.fileCreate.userErrors?.length) {
@@ -165,10 +150,13 @@ async function uploadOne(cdnName) {
 const mapping = {};
 for (const name of FILES) {
   process.stdout.write(`Uploading ${name} ... `);
-  const result = await uploadOne(name);
-  if (result) {
+  try {
+    const result = await uploadOne(name);
     mapping[name] = result;
-    console.log(result.status);
+    console.log(result.status || 'ok', result.url || '');
+  } catch (err) {
+    console.log('FAIL');
+    console.error(err.message || err);
   }
 }
 fs.mkdirSync(path.dirname(OUT_MAP), {recursive: true});

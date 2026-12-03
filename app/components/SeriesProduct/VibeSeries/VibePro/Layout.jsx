@@ -43,6 +43,8 @@ export function VibeProLayout({children, onCheckSpecs}) {
     title: 'VIBE PRO',
     imgUrl: VIBE_PRO_ASSETS.endDevice,
     salesList: VIBE_PRO_END_SALES,
+    /* 上面 4 个，下面 2 个 */
+    salesBreakAfter: 4,
   };
 
   return (

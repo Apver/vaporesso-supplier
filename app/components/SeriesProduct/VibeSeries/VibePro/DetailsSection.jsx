@@ -30,12 +30,15 @@ export function DetailsSection() {
         </h2>
         <div className="product-vibe-pro-details__cards">
           {CARDS.map((card) => (
-            <div key={card.id} className="product-vibe-pro-details__card to-top">
+            <div
+              key={card.id}
+              className="product-vibe-pro-details__card to-top"
+              style={{backgroundImage: `url(${card.img()})`}}
+            >
               <h3 className="product-vibe-pro-details__card-title">
                 {card.title}
               </h3>
               <p className="product-vibe-pro-details__card-desc">{card.desc}</p>
-              <img src={card.img()} alt="" />
             </div>
           ))}
         </div>

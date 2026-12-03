@@ -190,7 +190,7 @@ export const SERIES_PRODUCT_LAYOUT_ENTRIES = {
     Layout: VibeProLayout,
     specElementId: 'check-specs-vibe-pro',
     navName: 'VIBE PRO',
-    show3DExhibit: false,
+    show3DExhibit: true,
   },
 };
   

@@ -1,5 +1,24 @@
 import {VIBE_PRO_ASSETS} from './constants';
 
+const CARDS = [
+  {
+    id: 'eco',
+    mode: 'ECO MODE',
+    highlight: '2X',
+    sub: 'Lifespan',
+    img: () => VIBE_PRO_ASSETS.dualEco,
+    alt: 'ECO MODE — 2X Lifespan',
+  },
+  {
+    id: 'boost',
+    mode: 'BOOST MODE',
+    highlight: '2X',
+    sub: 'Flavor',
+    img: () => VIBE_PRO_ASSETS.dualBoost,
+    alt: 'BOOST MODE — 2X Flavor',
+  },
+];
+
 export function DualMeshSection() {
   return (
     <section className="product-vibe-pro-dual">
@@ -16,15 +35,21 @@ export function DualMeshSection() {
           Providing better vapor and fuller sweetness with a long-lasting pod.
         </p>
         <div className="product-vibe-pro-dual__cards">
-          <div className="product-vibe-pro-dual__card to-top">
-            <img src={VIBE_PRO_ASSETS.dualEco} alt="ECO MODE — 2X Lifespan" />
-          </div>
-          <div className="product-vibe-pro-dual__card to-top">
-            <img
-              src={VIBE_PRO_ASSETS.dualBoost}
-              alt="BOOST MODE — 2X Flavor"
-            />
-          </div>
+          {CARDS.map((card) => (
+            <div
+              key={card.id}
+              className="product-vibe-pro-dual__card to-top"
+            >
+              <img src={card.img()} alt={card.alt} />
+              <span className="product-vibe-pro-dual__card-mode">
+                {card.mode}
+              </span>
+              <div className="product-vibe-pro-dual__card-stat">
+                <strong>{card.highlight}</strong>
+                <span>{card.sub}</span>
+              </div>
+            </div>
+          ))}
         </div>
         <p className="product-vibe-pro-dual__note to-top">
           *The data is based on testing results from VAPORESSO LAB

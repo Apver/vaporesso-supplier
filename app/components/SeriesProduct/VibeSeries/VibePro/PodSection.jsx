@@ -53,11 +53,11 @@ export function PodSection() {
                 ) : null}
               </div>
               <div className="product-vibe-pro-pods__modes">
-                <div>
+                <div className="product-vibe-pro-pods__modes-eco">
                   <span>ECO MODE:</span>
                   <strong>{pod.eco}</strong>
                 </div>
-                <div>
+                <div className="product-vibe-pro-pods__modes-boost">
                   <span>BOOST MODE:</span>
                   <strong>{pod.boost}</strong>
                 </div>

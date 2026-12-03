@@ -33,11 +33,11 @@ export function PrecisionSection() {
             <div
               key={card.id}
               className="product-vibe-pro-precision__card to-top"
+              style={{backgroundImage: `url(${card.img()})`}}
             >
               <h3 className="product-vibe-pro-precision__card-title">
                 {card.title}
               </h3>
-              <img src={card.img()} alt="" />
             </div>
           ))}
         </div>

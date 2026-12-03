@@ -11,7 +11,7 @@ function getPinTop() {
 
 /**
  * VIBE PRO「One Button」模块：与 XROS 6 Interact Effortlessly 相同的
- * 卡片入场 + 面板层叠对齐设备动画。
+ * 卡片入场 + 面板左右层叠对齐设备动画（桌面 / 移动端均启用）。
  * @param {HTMLElement} root
  * @returns {() => void}
  */
@@ -35,25 +35,35 @@ export function initVibeProOperationScroll(root) {
   }
 
   const ctx = gsap.context(() => {
+    /** 当前卡对齐设备视觉中心（含 translate(-50%)） */
+    const getDeviceCenterX = () => {
+      const stageRect = containerBox.getBoundingClientRect();
+      const deviceRect = device.getBoundingClientRect();
+      return deviceRect.left + deviceRect.width / 2 - stageRect.left;
+    };
+
     const getPanelTarget = (targetItem) => {
-      const deviceCenter = containerBox.offsetWidth / 2;
+      const deviceCenter = getDeviceCenterX();
       const itemCenterLocal =
         panel.offsetLeft + targetItem.offsetLeft + targetItem.offsetWidth / 2;
       return deviceCenter - itemCenterLocal;
     };
 
-    const mbGetPanelTarget = (targetItem) => {
-      const deviceCenter = device.offsetLeft + device.offsetWidth / 2;
-      const itemCenterLocal =
-        panel.offsetLeft + targetItem.offsetLeft + targetItem.offsetWidth / 2;
-      return deviceCenter - itemCenterLocal;
-    };
+    /**
+     * 历史卡相对当前卡再向左错开，避免完全重合挡住设备屏幕中间图标。
+     * PC 约 0.28 卡宽（约 36px），既露出层叠又不会盖到左侧文案；移动端保持原层叠。
+     */
+    const getStackPeek = () =>
+      isMobile ? 0 : Math.round(items[0].offsetWidth * 0.28);
 
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: root,
         start: `top top+=${pinTop}`,
-        end: () => `+=${Math.round(window.innerHeight * (items.length + 1.2))}`,
+        end: () =>
+          isMobile
+            ? `+=${Math.round(window.innerHeight * (items.length + 0.6))}`
+            : `+=${Math.round(window.innerHeight * (items.length + 1.2))}`,
         pin: true,
         scrub: true,
         anticipatePin: 1,
@@ -67,7 +77,6 @@ export function initVibeProOperationScroll(root) {
       },
     });
 
-    // 入场后稍作停留，再开始卡片对齐
     tl.to({}, {duration: 0.45});
 
     items.forEach((item, index) => {
@@ -77,8 +86,7 @@ export function initVibeProOperationScroll(root) {
       tl.to(
         panel,
         {
-          x: () =>
-            isMobile ? mbGetPanelTarget(item) : getPanelTarget(item),
+          x: () => getPanelTarget(item),
           ease: 'none',
           duration: 1,
         },
@@ -91,13 +99,11 @@ export function initVibeProOperationScroll(root) {
           prevItem,
           {
             x: () => {
-              const targetPrev = isMobile
-                ? mbGetPanelTarget(prevItem)
-                : getPanelTarget(prevItem);
-              const targetCurrent = isMobile
-                ? mbGetPanelTarget(item)
-                : getPanelTarget(item);
-              return targetPrev - targetCurrent;
+              const targetPrev = getPanelTarget(prevItem);
+              const targetCurrent = getPanelTarget(item);
+              return (
+                targetPrev - targetCurrent - (index - i) * getStackPeek()
+              );
             },
             ease: 'none',
             duration: 1,

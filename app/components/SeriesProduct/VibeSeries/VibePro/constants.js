@@ -1,55 +1,80 @@
 export const VIBE_PRO_CDN =
   'https://cdn.shopify.com/s/files/1/0999/4249/8609/files';
 
-export function vibeProAsset(file, version) {
+export function vibeProAsset(file, version = '1.0') {
   const v = version ? `?v=${version}` : '';
   return `${VIBE_PRO_CDN}/${file}${v}`;
 }
 
 export const VIBE_PRO_ASSETS = {
-  kvPc: vibeProAsset('vibe-pro-01-kv.png', '1796107788'),
-  kvMob: vibeProAsset('vibe-pro-01-kv.png', '1796107788'),
-  briefPc: vibeProAsset('vibe-pro-02-brief.png', '1796107791'),
-  briefMob: vibeProAsset('vibe-pro-02-brief.png', '1796107791'),
+  kvPc: vibeProAsset('vibe-pro-01-kv.webp'),
+  kvMob: vibeProAsset('vibe-pro-01-kv-mob.webp'),
+  briefPc: vibeProAsset('vibe-pro-02-brief.webp'),
+  briefMob: vibeProAsset('vibe-pro-02-brief-mob.webp'),
 
-  salesCapacity: vibeProAsset('vibe-pro-03-1-capacity.png', '1796107792'),
-  salesDual: vibeProAsset('vibe-pro-03-2-dual.png', '1796107793'),
-  salesAdaptive: vibeProAsset('vibe-pro-03-3-adaptive.png', '1796107796'),
-  salesBoost: vibeProAsset('vibe-pro-03-4-boost.png', '1796107797'),
-  salesPod: vibeProAsset('vibe-pro-03-5-pod.png', '1796107798'),
-  salesCompat: vibeProAsset('vibe-pro-03-6-compat.png', '1796107800'),
+  salesCapacity: vibeProAsset('vibe-pro-03-1-capacity.webp'),
+  salesCapacityMob: vibeProAsset('vibe-pro-03-1-capacity-mob.webp'),
+  salesDual: vibeProAsset('vibe-pro-03-2-dual.webp'),
+  salesDualMob: vibeProAsset('vibe-pro-03-2-dual-mob.webp'),
+  salesAdaptive: vibeProAsset('vibe-pro-03-3-adaptive.webp'),
+  salesAdaptiveMob: vibeProAsset('vibe-pro-03-3-adaptive-mob.webp'),
+  salesAdaptiveIcon: vibeProAsset('vibe-pro-03-6-boost-icon.svg'),
+  salesBoost: vibeProAsset('vibe-pro-03-4-boost.webp'),
+  salesBoostMob: vibeProAsset('vibe-pro-03-4-boost-mob.webp'),
+  salesBoostIcon: vibeProAsset('vibe-pro-03-4-boost-icon.svg'),
+  salesPod: vibeProAsset('vibe-pro-03-5-pod.webp'),
+  salesPodMob: vibeProAsset('vibe-pro-03-5-pod-mob.webp'),
+  salesCompat: vibeProAsset('vibe-pro-03-6-compat.svg'),
+  salesCompatMob: vibeProAsset('vibe-pro-03-6-compat-mob.svg'),
 
-  batteryVisual: vibeProAsset('vibe-pro-04-battery-visual.png', '1796107803'),
+  batteryVisual: vibeProAsset('vibe-pro-04-battery-visual.webp'),
+  batteryVisualMob: vibeProAsset('vibe-pro-04-battery-visual-mob.webp'),
 
-  dualLogo: vibeProAsset('vibe-pro-05-dual-logo.png', '1796107804'),
-  dualEco: vibeProAsset('vibe-pro-05-dual-eco.png', '1796107806'),
-  dualBoost: vibeProAsset('vibe-pro-05-dual-boost.png', '1796107808'),
+  dualLogo: vibeProAsset('vibe-pro-05-dual-logo.svg'),
+  dualEco: vibeProAsset('vibe-pro-05-dual-eco.webp'),
+  dualBoost: vibeProAsset('vibe-pro-05-dual-boost.webp'),
 
-  precision1: vibeProAsset('vibe-pro-06-1.png', '1796107811'),
-  precision2: vibeProAsset('vibe-pro-06-2.png', '1796107812'),
-  precision3: vibeProAsset('vibe-pro-06-3.png', '1796107814'),
+  precision1: vibeProAsset('vibe-pro-06-1.webp'),
+  precision2: vibeProAsset('vibe-pro-06-2.webp'),
+  precision3: vibeProAsset('vibe-pro-06-3.webp'),
 
-  pod06: vibeProAsset('vibe-pro-07-1-pod.png', '1796107815'),
-  pod08: vibeProAsset('vibe-pro-07-2-pod.png', '1796107817'),
-  pod10: vibeProAsset('vibe-pro-07-3-pod.png', '1796107818'),
+  pod06: vibeProAsset('vibe-pro-07-1-pod.webp'),
+  pod08: vibeProAsset('vibe-pro-07-2-pod.webp'),
+  pod10: vibeProAsset('vibe-pro-07-3-pod.webp'),
 
-  opDevice: vibeProAsset('vibe-pro-08-device.png', '1796107820'),
-  opUiModes: vibeProAsset('vibe-pro-08-ui-modes.png', '1796107822'),
-  opUiLock: vibeProAsset('vibe-pro-08-ui-lock.png', '1796107823'),
-  opUiMenu: vibeProAsset('vibe-pro-08-ui-menu.png', '1796107824'),
-  opUiPower: vibeProAsset('vibe-pro-08-ui-power.png', '1796107826'),
+  opDevice: vibeProAsset('vibe-pro-08-device.webp'),
+  opDeviceMob: vibeProAsset('vibe-pro-08-device-mob.webp'),
+  opUiModes: vibeProAsset('vibe-pro-08-ui-modes.webp'),
+  opUiLock: vibeProAsset('vibe-pro-08-ui-lock.webp'),
+  opUiMenu: vibeProAsset('vibe-pro-08-ui-menu.webp'),
+  opUiPower: vibeProAsset('vibe-pro-08-ui-power.webp'),
+  opClickIcon: vibeProAsset('vibe-pro-08-click-icon.svg'),
 
-  themesDevice: vibeProAsset('vibe-pro-09-themes-device.png', '1796107827'),
-  theme1: vibeProAsset('vibe-pro-09-theme-1.png', '1796107829'),
-  theme2: vibeProAsset('vibe-pro-09-theme-2.png', '1796107830'),
-  theme3: vibeProAsset('vibe-pro-09-theme-3.png', '1796107831'),
-  theme4: vibeProAsset('vibe-pro-09-theme-4.png', '1796107833'),
+  themesDevice: vibeProAsset('vibe-pro-09-themes-device.webp'),
+  theme1: vibeProAsset('vibe-pro-09-theme-1.webp'),
+  theme2: vibeProAsset('vibe-pro-09-theme-2.webp'),
+  theme3: vibeProAsset('vibe-pro-09-theme-3.webp'),
+  theme4: vibeProAsset('vibe-pro-09-theme-4.webp'),
 
-  detail1: vibeProAsset('vibe-pro-10-1.png', '1796107834'),
-  detail2: vibeProAsset('vibe-pro-10-2.png', '1796107836'),
-  detail3: vibeProAsset('vibe-pro-10-3.png', '1796107838'),
+  detail1: vibeProAsset('vibe-pro-10-1.webp'),
+  detail2: vibeProAsset('vibe-pro-10-2.webp'),
+  detail3: vibeProAsset('vibe-pro-10-3.webp'),
 
-  endDevice: vibeProAsset('vibe-pro-11-end-device.png', '1796107838'),
+  /* ALL Products / EndProduct 单品图 */
+  product: vibeProAsset('vibe-pro-product.webp'),
+  endDevice: vibeProAsset('vibe-pro-product.webp'),
+  /* 导航栏产品图 */
+  navbar: vibeProAsset('vibe-pro-navbar.png'),
+
+  /* Specs：颜色 / 尺寸 / 包装（区分 PC / Mob；CDN 实际扩展名以 Shopify 转码为准） */
+  colorsPc: vibeProAsset('vibe-pro-colors-pc.jpg'),
+  colorsMob1: vibeProAsset('vibe-pro-colors-mob-1.jpg'),
+  colorsMob2: vibeProAsset('vibe-pro-colors-mob-2.jpg'),
+  size: vibeProAsset('vibe-pro-size.jpg'),
+  packageTpdPc: vibeProAsset('vibe-pro-package-tpd-pc.png'),
+  packageTpdMob: vibeProAsset('vibe-pro-package-tpd-mob.png'),
+  packageEuPc: vibeProAsset('vibe-pro-package-eu-pc.png'),
+  packageEuMob: vibeProAsset('vibe-pro-package-eu-mob.png'),
 };
 
 export const VIBE_PRO_BRIEF = {
@@ -63,7 +88,7 @@ export const VIBE_PRO_END_SALES = [
   {id: 's1', text: '4.5ml Capacity, 2400mAh Battery'},
   {id: 's2', text: 'DUAL MESH'},
   {id: 's3', text: 'Adaptive Power'},
-  {id: 's4', text: 'BOOST/ECO Modes'},
+  {id: 's4', text: 'BOOST/ECO\nModes'},
   {id: 's5', text: 'New 0.6Ω Pod'},
   {id: 's6', text: 'VIBE Series Pods Compatible'},
 ];

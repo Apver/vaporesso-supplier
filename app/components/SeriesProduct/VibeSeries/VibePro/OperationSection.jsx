@@ -2,8 +2,7 @@ import {useEffect, useRef} from 'react';
 import {VIBE_PRO_ASSETS} from './constants';
 import {initVibeProOperationScroll} from './useVibeProOperationScroll';
 
-const CLICK_ICON =
-  'https://cdn.shopify.com/s/files/1/0703/9873/8521/files/xros_6-11-8.svg';
+const CLICK_ICON = VIBE_PRO_ASSETS.opClickIcon;
 
 const OPERATION_CARDS = [
   {
