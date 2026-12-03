@@ -6,9 +6,9 @@ const TILES = [
     className: 'product-vibe-pro-sales-item--capacity',
     title: (
       <>
-        4.5ML CAPACITY,
+        4.5ml CAPACITY
         <br />
-        2400MAH BATTERY
+        2400mAh BATTERY
       </>
     ),
     imgPc: () => VIBE_PRO_ASSETS.salesCapacity,
