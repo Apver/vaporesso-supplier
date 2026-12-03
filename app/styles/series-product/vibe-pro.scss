@@ -13,6 +13,9 @@
     .ui-v4-kv-content {
       width: min(1120px, calc(100% - 80px));
       color: #000;
+      top: 275px;
+      bottom: 315px;
+      height: 130px;
 
       &__title {
         margin-bottom: 20px;
@@ -31,14 +34,13 @@
 
   /* —— Brief：标题 → 图 → 文案 → Watch —— */
   &-brief {
-    padding: 100px 0 60px;
     background: #fff;
 
     &.ui-v4-brief {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 100px 0 70px;
+      padding: 100px 0 120px;
     }
 
     .ui-v4-brief__title {
@@ -73,6 +75,7 @@
 
     .ui-v4-brief__button {
       margin: 32px auto 0;
+      display: none;
     }
 
     @media screen and (max-width: 1450px) {
@@ -586,6 +589,8 @@
 
   /* —— Themes —— */
   &-themes {
+    position: relative;
+    z-index: 2;
     background: #fff;
     padding: 150px 0 150px;
     text-align: center;
@@ -701,10 +706,18 @@
   /* —— One Button：对齐 XROS 6 Interact 动画结构 —— */
   &-operation {
     position: relative;
+    z-index: auto;
     width: 100%;
-    height: 950px;
+    /* 高屏至少铺满视口，避免 pin 末段下方露出下一模块 */
+    height: max(950px, calc(100vh - var(--vibe-pro-op-pin-top, 52px)));
     padding-top: 150px;
+    box-sizing: border-box;
     background: linear-gradient(180deg, #e2fff1 0%, #effbff 100%);
+
+    /* 仅 pin 期间抬高层级；结束后恢复，避免挡住 Themes */
+    &.is-pinned {
+      z-index: 5;
+    }
 
     &__stage {
       position: relative;
@@ -767,8 +780,8 @@
 
     &__panel {
       position: absolute;
-      left: 58%;
-      /* 卡片图中心对齐设备屏幕；勿用 transform，避免与 GSAP x 冲突 */
+      /* 设备右缘(50%+90px) + 左边距 50px；勿用 transform，避免与 GSAP x 冲突 */
+      left: calc(50% + 140px);
       top: calc(50% - 52.5px);
       will-change: transform;
     }
@@ -1600,7 +1613,7 @@
     }
 
     &-operation {
-      /* 设计稿画板 7.5 × 13.34，高度写死 */
+      /* 设计稿画板 7.5 × 13.34，高度写死，不得超出 */
       width: 100%;
       height: 13.34rem;
       max-height: 13.34rem;
@@ -1663,7 +1676,7 @@
         overflow: hidden;
       }
 
-      /* 设计稿：面板起点 left 4.1rem；card-pic 中心对齐设备屏幕中心 */
+      /* 设备右缘 0.98+2.42=3.4rem + 左边距 0.66rem */
       &__panel {
         left: 4.06rem;
         top: 8.1rem;

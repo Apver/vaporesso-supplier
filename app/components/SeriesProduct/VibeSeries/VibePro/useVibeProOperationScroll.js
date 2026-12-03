@@ -3,22 +3,33 @@ import {ScrollTrigger} from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const MOBILE_MQ = '(max-width: 1023px)';
+const OP_GRADIENT = 'linear-gradient(180deg, #e2fff1 0%, #effbff 100%)';
+
 function getPinTop() {
   const nav = document.querySelector('#proNav');
   if (nav) return Math.round(nav.getBoundingClientRect().height);
-  return window.innerWidth < 1024 ? 44 : 52;
+  return window.matchMedia(MOBILE_MQ).matches ? 44 : 52;
+}
+
+function syncPinSpacerBg(root) {
+  const spacer = root.parentElement;
+  if (spacer?.classList?.contains('pin-spacer')) {
+    spacer.style.background = OP_GRADIENT;
+  }
 }
 
 /**
  * VIBE PRO「One Button」模块：与 XROS 6 Interact Effortlessly 相同的
  * 卡片入场 + 面板左右层叠对齐设备动画（桌面 / 移动端均启用）。
+ * PC 合并落点 = 舞台中心；移动端 = 设备自身水平中心。
+ * 两端均按模块正常高度 pin（移动端 13.34rem）。
  * @param {HTMLElement} root
  * @returns {() => void}
  */
 export function initVibeProOperationScroll(root) {
   if (!root) return () => {};
 
-  const isMobile = window.innerWidth < 1024;
   const pinTop = getPinTop();
   root.style.setProperty('--vibe-pro-op-pin-top', `${pinTop}px`);
 
@@ -34,44 +45,57 @@ export function initVibeProOperationScroll(root) {
     return () => {};
   }
 
-  const ctx = gsap.context(() => {
-    /** 当前卡对齐设备视觉中心（含 translate(-50%)） */
-    const getDeviceCenterX = () => {
-      const stageRect = containerBox.getBoundingClientRect();
-      const deviceRect = device.getBoundingClientRect();
-      return deviceRect.left + deviceRect.width / 2 - stageRect.left;
-    };
+  const isMobile = () => window.matchMedia(MOBILE_MQ).matches;
 
-    const getPanelTarget = (targetItem) => {
-      const deviceCenter = getDeviceCenterX();
+  const ctx = gsap.context(() => {
+    const getPanelTargetPc = (targetItem) => {
+      const deviceCenter = containerBox.offsetWidth / 2;
       const itemCenterLocal =
         panel.offsetLeft + targetItem.offsetLeft + targetItem.offsetWidth / 2;
       return deviceCenter - itemCenterLocal;
     };
 
-    /**
-     * 历史卡相对当前卡再向左错开，避免完全重合挡住设备屏幕中间图标。
-     * PC 约 0.28 卡宽（约 36px），既露出层叠又不会盖到左侧文案；移动端保持原层叠。
-     */
-    const getStackPeek = () =>
-      isMobile ? 0 : Math.round(items[0].offsetWidth * 0.28);
+    const getPanelTargetMob = (targetItem) => {
+      const stageRect = containerBox.getBoundingClientRect();
+      const deviceRect = device.getBoundingClientRect();
+      const deviceCenter =
+        deviceRect.left + deviceRect.width / 2 - stageRect.left;
+      const itemCenterLocal =
+        panel.offsetLeft + targetItem.offsetLeft + targetItem.offsetWidth / 2;
+      return deviceCenter - itemCenterLocal;
+    };
+
+    const targetOf = (item) =>
+      isMobile() ? getPanelTargetMob(item) : getPanelTargetPc(item);
 
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: root,
         start: `top top+=${pinTop}`,
         end: () =>
-          isMobile
-            ? `+=${Math.round(window.innerHeight * (items.length + 0.6))}`
+          isMobile()
+            ? `+=${Math.round(window.innerHeight * (items.length * 0.55 + 0.25))}`
             : `+=${Math.round(window.innerHeight * (items.length + 1.2))}`,
         pin: true,
+        pinSpacing: true,
         scrub: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
-        onEnter: () => root.classList.add('enter-active'),
-        onEnterBack: () => root.classList.add('enter-active'),
+        onRefresh: () => syncPinSpacerBg(root),
+        onEnter: () => {
+          root.classList.add('enter-active', 'is-pinned');
+          syncPinSpacerBg(root);
+        },
+        onEnterBack: () => {
+          root.classList.add('enter-active', 'is-pinned');
+          syncPinSpacerBg(root);
+        },
+        onLeave: () => {
+          // 保留 enter-active，避免离开时卡片再抛出
+          root.classList.remove('is-pinned');
+        },
         onLeaveBack: () => {
-          root.classList.remove('enter-active');
+          root.classList.remove('enter-active', 'is-pinned');
           items.forEach((item) => item.classList.remove('is-active'));
         },
       },
@@ -86,7 +110,7 @@ export function initVibeProOperationScroll(root) {
       tl.to(
         panel,
         {
-          x: () => getPanelTarget(item),
+          x: () => targetOf(item),
           ease: 'none',
           duration: 1,
         },
@@ -98,13 +122,7 @@ export function initVibeProOperationScroll(root) {
         tl.to(
           prevItem,
           {
-            x: () => {
-              const targetPrev = getPanelTarget(prevItem);
-              const targetCurrent = getPanelTarget(item);
-              return (
-                targetPrev - targetCurrent - (index - i) * getStackPeek()
-              );
-            },
+            x: () => targetOf(prevItem) - targetOf(item),
             ease: 'none',
             duration: 1,
           },
@@ -126,16 +144,24 @@ export function initVibeProOperationScroll(root) {
         `${stepLabel}+=0.15`,
       );
     });
-
-    tl.to({}, {duration: 0.6});
   }, root);
 
   const refresh = () => {
     root.style.setProperty('--vibe-pro-op-pin-top', `${getPinTop()}px`);
     ScrollTrigger.refresh();
+    syncPinSpacerBg(root);
   };
   const rafId = requestAnimationFrame(refresh);
   window.addEventListener('load', refresh, {once: true});
+
+  const mql = window.matchMedia(MOBILE_MQ);
+  const onBreakpoint = () => refresh();
+  if (typeof mql.addEventListener === 'function') {
+    mql.addEventListener('change', onBreakpoint);
+  } else {
+    mql.addListener(onBreakpoint);
+  }
+
   const imgs = Array.from(root.querySelectorAll('img'));
   const onImg = () => refresh();
   imgs.forEach((img) => {
@@ -145,11 +171,20 @@ export function initVibeProOperationScroll(root) {
   });
 
   return () => {
+    if (typeof mql.removeEventListener === 'function') {
+      mql.removeEventListener('change', onBreakpoint);
+    } else {
+      mql.removeListener(onBreakpoint);
+    }
     cancelAnimationFrame(rafId);
     imgs.forEach((img) => {
       img.removeEventListener('load', onImg);
       img.removeEventListener('error', onImg);
     });
+    const spacer = root.parentElement;
+    if (spacer?.classList?.contains('pin-spacer')) {
+      spacer.style.background = '';
+    }
     ctx.revert();
   };
 }
