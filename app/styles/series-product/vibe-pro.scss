@@ -288,7 +288,7 @@
     /* >1440：高度/padding 固定；图按 1920×900 等比，缩窄窗口时左右裁切、不拉伸 */
     height: 900px;
     padding: 100px 0 40px;
-    background-color: #aaffd6;
+    background-color: #fff;
     background-size: auto 900px;
 
     &__inner {
