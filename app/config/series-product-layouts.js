@@ -3,7 +3,28 @@ import {
   Xros6ProductSpecData,
 } from '~/components/SeriesProduct/XrosSeries/Xros6';
 import {resolveSeriesProductTemplate} from '~/config/series-product-links';
-
+import {
+  ArmourOctaLayout,
+  ArmourOctaProductSpecData,
+} from '~/components/SeriesProduct/ArmourSeries/ArmourOcta';
+import {
+  ArmourG2Layout,
+  ArmourG2ProductSpecData,
+  ArmourG2SpecSection,
+} from '~/components/SeriesProduct/ArmourSeries/ArmourG2';
+import {
+  VastLayout,
+  VastProductSpecData,
+} from '~/components/SeriesProduct/VastSeries/Vast';
+import {
+  VastPodLayout,
+  VastPodProductSpecData,
+} from '~/components/SeriesProduct/VastSeries/VastPod';
+import {
+  VibeProLayout,
+  VibeProProductSpecData,
+} from '~/components/SeriesProduct/VibeSeries/VibePro';
+import {XrosPodLayout} from '~/components/SeriesProduct/XrosSeries/XrosPod';
 /** 不展示 ProductNav / SpecSection / Product3DViewer 的 template 值 */
 export const SERIES_PRODUCT_NO_NAV_TEMPLATES = [];
 
@@ -73,5 +94,65 @@ export const SERIES_PRODUCT_LAYOUT_ENTRIES = {
   xros6: {
     Layout: Xros6Layout,
     specElementId: 'check-specs-xros-6',
+  },
+  'xros6-mini': {
+    Layout: Xros6MiniLayout,
+    specElementId: 'check-specs-xros-6-mini',
+    navName: 'XROS 6 MINI',
+  },
+  'xros-mini-retro': {
+    Layout: XrosMiniRetroLayout,
+    specElementId: 'check-specs-xros-mini-retro',
+  },
+  'xros-mini-fresh': {
+    Layout: XrosMiniFreshLayout,
+    specElementId: 'check-specs-xros-mini-fresh',
+  },
+  'xros-se': {
+    Layout: XrosSeLayout,
+    specElementId: 'check-specs-xros-se',
+  },
+  prix: {
+    Layout: PrixLayout,
+    specElementId: 'check-specs-prix',
+  },
+  'armour-octa': {
+    Layout: ArmourOctaLayout,
+    specElementId: 'check-specs-armour-octa',
+    productNavTheme: {
+      nav: 'white',
+      cnt: 'white',
+      spec: {
+        nav: 'white',
+        cnt: 'black',
+      },
+      bannerThemeSwitch: true,
+    },
+  },
+  'armour-g2': {
+    Layout: ArmourG2Layout,
+    specElementId: 'check-specs-armour-g2',
+    /** 本页 Specs 页签用自己的组件，不走共享的 SpecSectionJsData */
+    SpecComponent: ArmourG2SpecSection,
+  },
+  'vast': {
+    Layout: VastLayout,
+    specElementId: 'check-specs-vast',
+  },
+  'vast-pod': {
+    Layout: VastPodLayout,
+    specElementId: 'check-specs-vast-pod',
+    navName: 'VAST POD',
+    show3DExhibit: false,
+  },
+  'vibe-pro': {
+    Layout: VibeProLayout,
+    specElementId: 'check-specs-vibe-pro',
+    navName: 'VIBE PRO',
+    show3DExhibit: true,
+  },
+  'xros-pod': {
+    Layout: XrosPodLayout,
+    specElementId: 'check-specs-xros-pod',
   },
 };

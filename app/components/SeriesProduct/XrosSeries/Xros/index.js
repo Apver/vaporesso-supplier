@@ -1,0 +1,16 @@
+export {XrosLayout} from './Layout';
+export {KvBanner} from './KvBanner';
+export {BannerExhibit} from './BannerExhibit';
+export {ProductBrief} from './ProductBrief';
+// export {XrosContent} from './XrosContent';
+export {CardFlex} from './CardFlex';
+export {BgBlockTextV1} from './BgBlockTextV1';
+export {SwiperBlockV1} from './SwiperBlockV1';
+export {BgCardTextV1} from './BgCardTextV1';
+export {ChooseStyle} from './ChooseStyle';
+export {JoinTopic} from './JoinTopic';
+export {Specifications} from './Specifications';
+export {ExplodedView} from './ExplodedView';
+export {Dimensions} from './Dimensions';
+export {Replacement} from './Replacement';
+export {InTheBox} from './InTheBox';
