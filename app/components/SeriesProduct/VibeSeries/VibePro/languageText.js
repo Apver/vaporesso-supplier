@@ -62,7 +62,7 @@ export const VibeProProductSpecData = {
       itemType: 'textWithImage',
       primaryTextWithImage: [
         'Pod Capacity: 4.5ml/2ml (TPD)',
-        'Resistance: 0.6/0.3Ω & 0.6/0.8Ω',
+        'Resistance: 0.3/0.6Ω & 0.6/0.8Ω',
       ],
     },
     {

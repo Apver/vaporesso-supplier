@@ -277,17 +277,19 @@
 
   }
 
-  /* —— Battery：PC / Mob 均为整图背景（尺寸不同） —— */
+  /* —— Battery：>1440 高度/padding 固定、图不变形（缩窗从两侧裁切）；≤1440 图文缩放、两侧留白；Mob 整图背景 —— */
   &-battery {
     width: 100%;
-    height: 900px;
-    padding: 100px 0 40px;
     text-align: center;
-    background-color: #dffeff;
+    overflow: hidden;
     background-image: var(--battery-bg-pc);
     background-repeat: no-repeat;
     background-position: center;
-    background-size: 100% 900px;
+    /* >1440：高度/padding 固定；图按 1920×900 等比，缩窄窗口时左右裁切、不拉伸 */
+    height: 900px;
+    padding: 100px 0 40px;
+    background-color: #aaffd6;
+    background-size: auto 900px;
 
     &__inner {
       display: flex;
@@ -318,6 +320,30 @@
       font-family: 'DinExp', sans-serif;
       font-size: 14px;
       color: rgba(0, 0, 0, 0.35);
+    }
+
+    /* ≤1440：整段按 1440 基准等比缩放（对齐大屏 auto 900px，不用 1920） */
+    @media screen and (max-width: 1440px) and (min-width: 1024px) {
+      height: calc(100vw * 900 / 1440);
+      padding: calc(100vw * 100 / 1440) 0 calc(100vw * 40 / 1440);
+      background-color: #fff;
+      /* 与 >1440 的 auto 900px 同一规则，高度按 1440 缩放，左右裁切不变形 */
+      background-size: auto calc(100vw * 900 / 1440);
+
+      &__title {
+        font-size: calc(100vw * 48 / 1440);
+        line-height: calc(100vw * 48 / 1440);
+      }
+
+      &__desc {
+        margin: calc(100vw * 16 / 1440) 0 0;
+        font-size: calc(100vw * 16 / 1440);
+        line-height: calc(100vw * 21 / 1440);
+      }
+
+      &__note {
+        font-size: calc(100vw * 14 / 1440);
+      }
     }
   }
 
