@@ -1,5 +1,6 @@
 import {redirect, useLoaderData} from 'react-router';
 import {useEffect, useMemo, useRef, useState} from 'react';
+import {flushSync} from 'react-dom';
 import {Analytics} from '@shopify/hydrogen';
 import {ProductNav} from '~/components/SeriesProduct/ArmourSeries/ProductNav';
 import {SpecSection} from '~/components/SeriesProduct/ArmourSeries/SpecSection';
@@ -209,18 +210,20 @@ export default function Product() {
 
   const resolvedProductNav = useMemo(() => {
     const navRow = localizedProductNavRows?.[0];
+    const layoutNavName = overviewLayoutEntry?.navName;
     if (!navRow) {
-      return filterProductNavTabs(PRODUCT_NAV_CONTENT, show3DExhibit);
+      const fallback = filterProductNavTabs(PRODUCT_NAV_CONTENT, show3DExhibit);
+      return layoutNavName ? {...fallback, name: layoutNavName} : fallback;
     }
 
     return {
-      name: navRow.name || PRODUCT_NAV_CONTENT.name,
+      name: layoutNavName || navRow.name || PRODUCT_NAV_CONTENT.name,
       heroHref: navRow.heroHref || '#overview',
       buyHref: navRow.buyHref || PRODUCT_NAV_CONTENT.buyHref,
       buyLabel: navRow.buyLabel || PRODUCT_NAV_CONTENT.buyLabel,
       tabs: buildNavTabs(navRow.tabs, show3DExhibit),
     };
-  }, [localizedProductNavRows, show3DExhibit]);
+  }, [localizedProductNavRows, show3DExhibit, overviewLayoutEntry?.navName]);
 
   const localized3DRows = useMemo(
     () => getLocalizedDataset(sheets?.product3dviewer ?? [], locale),
@@ -332,8 +335,22 @@ export default function Product() {
 
     // Overview / Specs：切换导航高亮 + 内容显隐，并关闭 3D 弹层
     setIs3DOpen(false);
-    setActiveNavId(id);
-    setActiveContentId(id);
+    // 先提交显隐再滚顶。若在长 Overview 底部切到 Specs，页面高度会骤降，
+    // 浏览器会把 scrollY 钳到新文档底部；smooth scroll 也会被布局变化打断。
+    flushSync(() => {
+      setActiveNavId(id);
+      setActiveContentId(id);
+    });
+
+    if (typeof window === 'undefined') return;
+    const activeEl = document.activeElement;
+    if (activeEl instanceof HTMLElement) {
+      activeEl.blur();
+    }
+    window.scrollTo(0, 0);
+    requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+    });
   };
 
   useEffect(() => {
@@ -444,9 +461,13 @@ export default function Product() {
 
   const useJsSpecSection =
     templateValue && SERIES_PRODUCT_SPEC_DATA_IN_JS.includes(templateValue);
-  const SpecSectionComponent = useJsSpecSection
-    ? SpecSectionJsData
-    : SpecSection;
+  /**
+   * template 可在 SERIES_PRODUCT_LAYOUT_ENTRIES 里用 SpecComponent 指定自己的
+   * Specs 组件（如 armour-g2）；未指定则沿用原来的两选一，其余产品页不受影响。
+   */
+  const SpecSectionComponent =
+    overviewLayoutEntry?.SpecComponent ??
+    (useJsSpecSection ? SpecSectionJsData : SpecSection);
 
   return (
     <div id="series-product-page" className={rootClassName}>

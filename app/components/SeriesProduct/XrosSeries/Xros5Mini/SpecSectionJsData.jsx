@@ -7,6 +7,37 @@ const toList = (value) => {
 /** @param {string[][] | undefined} value */
 const toColorGroups = (value) => (Array.isArray(value) ? value : []);
 
+/** 行内 [text] → 加粗；整行 [text] 仍走原有 class 逻辑 */
+const renderInlineBracketBold = (text, keyBase) => {
+  if (!/\[[^\[\]]+\]/.test(text) || /^\[([^\[\]]+)\]$/.test(text)) {
+    return text;
+  }
+
+  const parts = [];
+  const re = /\[([^\[\]]+)\]/g;
+  let lastIndex = 0;
+  let match;
+  let partIndex = 0;
+
+  while ((match = re.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    parts.push(
+      <span key={`${keyBase}-b${partIndex++}`} className="f-d-bold">
+        {match[1]}
+      </span>,
+    );
+    lastIndex = match.index + match[0].length;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+
+  return parts;
+};
+
 const IMAGE_URL_RE = /\.(jpg|jpeg|png|webp|gif|svg)\b/i;
 
 /**
@@ -51,7 +82,6 @@ const renderResponsiveImage = (image, keyBase, alt) => {
 };
 
 export function TextWithImageSpec({
-  key,
   id,
   itemTitle,
   primaryProductTitle,
@@ -71,18 +101,18 @@ export function TextWithImageSpec({
     const altTitle = title || primaryProductTitle || 'XROS 5 MINI';
     let hasImage = false;
 
-    const nodes = parts.map((part) => {
+    const nodes = parts.map((part, index) => {
       const image = parseImagePart(part);
       if (image) {
         hasImage = true;
-        const keyBase = `${altTitle}-${image.pc}-img`;
+        const keyBase = `${altTitle}-${index}-img`;
         const alt = isPackageList ? `${altTitle} package list` : '';
         return renderResponsiveImage(image, keyBase, alt);
       }
 
       const line = typeof part === 'string' ? part : String(part);
       if (!line) {
-        const keyBase = `${altTitle}-${line}-br`;
+        const keyBase = `${altTitle}-${index}-br`;
         return (
           <p key={keyBase}>
             <br />
@@ -114,7 +144,8 @@ export function TextWithImageSpec({
         content = content.replace(/^\((.+)\)$/, '$1');
       }
 
-      const keyBase = `${altTitle}-${content}-p`;
+      // 用 index 保证 Standard / TPD 等重复文案 key 唯一
+      const keyBase = `${altTitle}-${index}-p`;
 
       // 加 class：
       // - 尖括号触发时保留原有行为：'f-d-bold title'，并在非括号包裹时添加 'grey'
@@ -131,7 +162,7 @@ export function TextWithImageSpec({
 
       return (
         <p key={keyBase} className={className}>
-          {content}
+          {renderInlineBracketBold(content, keyBase)}
         </p>
       );
     });
@@ -152,7 +183,7 @@ export function TextWithImageSpec({
       : null;
 
   return (
-    <ul className={isPackageList ? 'package-list' : 'l'} key={key}>
+    <ul className={isPackageList ? 'package-list' : 'l'}>
       <li className="f_24 f-d-bold">{itemTitle}</li>
 
       {/* PRIMARY BLOCK */}
@@ -220,7 +251,6 @@ export function TextWithImageSpec({
 }
 
 export function ColorSpec({
-  key,
   itemTitle,
   primaryProductTitle,
   secondaryProductTitle,
@@ -247,6 +277,7 @@ export function ColorSpec({
 
   isNoMaxWidthFinish = false,
   bottomTitle = false,
+  colorColumns,
 }) {
   // 「 /」前的空格 + / 转为换行；\n 转为 <br/>（保留 0.6/0.8Ω 等电阻写法里的 /）
   const formatLineBreaks = (value) => {
@@ -340,13 +371,16 @@ export function ColorSpec({
     });
   };
 
+  const colorColsClass = colorColumns
+    ? `ui_v3-color-cols-${colorColumns}`
+    : '';
+
   //----------------------------------------
   // 💡 返回 UI
   //----------------------------------------
   return (
     <ul
-      className={`f ${isNoMaxWidthFinish ? 'ui_v3-no_max_width_finish' : ''}`}
-      key={key}
+      className={`f ${isNoMaxWidthFinish ? 'ui_v3-no_max_width_finish' : ''} ${colorColsClass}`.trim()}
     >
       <li className="f_24 f-d-bold">{itemTitle}</li>
 
@@ -415,9 +449,9 @@ export function ColorSpec({
     </ul>
   );
 }
-export function ReplacementPodSpec({key, itemTitle, podList}) {
+export function ReplacementPodSpec({itemTitle, podList}) {
   return (
-    <ul className="r" key={key}>
+    <ul className="r">
       <li className="f_24 f-d-bold">{itemTitle}</li>
       <li className="f_15 d w">
         {podList.map((pod, index) => (
@@ -489,6 +523,7 @@ export function SpecSectionJsData({isActive = true, data}) {
               noSubtitle,
               id,
               podList,
+              colorColumns,
             } = item;
             const key = `item-${itemTitle}-${index}`;
             if (itemType.toLowerCase() === 'textwithimage')
@@ -526,6 +561,7 @@ export function SpecSectionJsData({isActive = true, data}) {
                   secondaryColorLabel={secondaryColorLabel}
                   isNoMaxWidthFinish={isNoMaxWidthFinish}
                   bottomTitle={bottomTitle}
+                  colorColumns={colorColumns}
                 />
               );
             else if (itemType.toLowerCase() === 'replacementpodlink') {

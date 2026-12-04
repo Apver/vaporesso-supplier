@@ -1,0 +1,3538 @@
+.product-armour-g2 {
+  /* ===== 01 KV 首屏（设计稿 PC 1:173 / MOB 1:939）===== */
+  &-kv {
+    position: relative;
+    width: 100%;
+    height: 720px;
+    color: #000;
+
+    picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    &-bg {
+      display: block;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* 水平位置一律相对页面中线：1920 下 = 400px（1120 容器左缘），
+       其他宽度随容器居中；背景图 cover 也是居中裁切，文字与产品的相对位置不变 */
+    &-content {
+      position: absolute;
+      top: 50%;
+      left: calc(50% - 560px);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      transform: translateY(-50%);
+    }
+
+    &-title {
+      margin: 0;
+      font-size: 68px;
+      font-family: 'DinExp-Bold';
+      line-height: 0.88;
+      letter-spacing: -1px;
+      white-space: nowrap;
+    }
+
+    &-slogan {
+      width: 488px;
+      margin: 0;
+      font-size: 28px;
+      font-family: 'DinExp';
+      line-height: 1.05;
+    }
+
+    @media screen and (max-width: 1450px) {
+      height: 576px;
+
+      &-content {
+        left: calc(50% - 448px);
+        gap: 19px;
+      }
+
+      &-title {
+        font-size: 54px;
+      }
+
+      &-slogan {
+        width: 390px;
+        font-size: 22px;
+      }
+    }
+
+    @media screen and (max-width: 1023px) {
+      height: 12rem;
+
+      &-content {
+        top: 1.2rem;
+        left: 0.84rem;
+        gap: 0.12rem;
+        width: 5.82rem;
+        text-align: center;
+        transform: none;
+      }
+
+      &-title {
+        font-size: 0.72rem;
+        line-height: 1.3;
+        letter-spacing: 0;
+      }
+
+      &-slogan {
+        width: 100%;
+        font-size: 0.32rem;
+        line-height: 1.3;
+      }
+    }
+  }
+
+  /* ===== 02 视频区（设计稿 PC 1:179 / MOB 1:947）===== */
+  &-video {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: center;
+    padding: 150px 470px;
+    color: #000;
+
+    &-body {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      align-items: center;
+      width: 100%;
+    }
+
+    picture {
+      display: block;
+      width: 980px;
+      height: 580px;
+    }
+
+    &-cover {
+      display: block;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+
+    &-desc {
+      width: 664px;
+      margin: 0;
+      font-size: 14px;
+      font-family: 'DinExp-Bold';
+      line-height: 1.3;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    &-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-sizing: border-box;
+      width: 155px;
+      height: 38px;
+      padding: 7px 13px 7px 14px;
+      border: 1px solid #000;
+      border-radius: 23.5px;
+      color: #000;
+      text-decoration: none;
+      cursor: pointer;
+
+      &-text {
+        font-size: 14px;
+        font-family: 'DinExp-Bold';
+        line-height: 24px;
+        white-space: nowrap;
+      }
+
+      &-icon {
+        display: block;
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    @media screen and (max-width: 1450px) {
+      gap: 26px;
+      padding: 120px 376px;
+
+      &-body {
+        gap: 32px;
+      }
+
+      picture {
+        width: 784px;
+        height: 464px;
+      }
+
+      &-desc {
+        width: 531px;
+        font-size: 12px;
+      }
+
+      &-btn {
+        width: 124px;
+        height: 30px;
+        padding: 6px 10px 6px 11px;
+        border-radius: 19px;
+
+        &-text {
+          font-size: 11px;
+          line-height: 19px;
+        }
+
+        &-icon {
+          width: 16px;
+          height: 16px;
+        }
+      }
+    }
+
+    @media screen and (max-width: 1023px) {
+      gap: 0.48rem;
+      align-items: flex-start;
+      padding: 1.6rem 0.5rem 1rem;
+
+      &-body {
+        gap: 0.6rem;
+        align-items: flex-start;
+      }
+
+      picture {
+        width: 100%;
+        height: 6.8rem;
+      }
+
+      &-desc {
+        width: 6.1rem;
+        font-size: 0.28rem;
+        text-align: left;
+      }
+
+      &-btn {
+        width: 3.1rem;
+        height: 0.76rem;
+        padding: 0.14rem 0.26rem;
+        border-radius: 0.47rem;
+
+        &-text {
+          font-size: 0.28rem;
+          line-height: 0.48rem;
+        }
+
+        &-icon {
+          width: 0.4rem;
+          height: 0.4rem;
+        }
+      }
+    }
+  }
+
+  /* ===== 03 卖点合集（设计稿 PC 1:190 / MOB 1:957）=====
+     PC：3 列 Grid（325/310/325），MTL 跨前两列 = 645，BATT 与 CHARGE 各跨两行 = 510
+     MOB：2 列 Grid（170/169），卡片顺序与 PC 不同，由 grid-row 显式排布 */
+  &-grid {
+    display: grid;
+    grid-template-rows: repeat(3, 250px);
+    grid-template-columns: 325px 310px 325px;
+    gap: 10px;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 150px 470px 200px;
+    background: #f5f5f5;
+
+    &-card {
+      position: relative;
+      overflow: hidden;
+
+      &-bg {
+        position: absolute;
+        display: block;
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+        inset: 0;
+      }
+
+      &-text {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* 只按数据里的 \n 断行、不自动折行：各行与设计稿逐字一致，不受字体渲染差异影响 */
+      &-title {
+        margin: 0;
+        font-family: 'DinExp-Bold';
+        white-space: pre;
+
+        /* 两端断行不同的卡片，数据里用 titleMob 另给移动端标题，按端切换 */
+        &-mob {
+          display: none;
+        }
+      }
+
+      &-subtitle {
+        margin: 0;
+        font-family: 'DinExp';
+      }
+    }
+
+    &-mtl {
+      grid-row: 1;
+      grid-column: 1 / 3;
+
+      .product-armour-g2-grid-card-text {
+        padding: 30px 0 0 30px;
+      }
+
+      .product-armour-g2-grid-card-title {
+        color: #fff;
+        font-size: 24px;
+        line-height: 1;
+      }
+    }
+
+    /* 气流指示条：左弱右强，矢量素材两端共用 */
+    &-mtl-flow-l,
+    &-mtl-flow-r {
+      position: absolute;
+      top: 165px;
+      z-index: 1;
+      display: block;
+      width: 66px;
+      height: 10px;
+    }
+
+    &-mtl-flow-l {
+      left: 133px;
+    }
+
+    &-mtl-flow-r {
+      left: 554px;
+    }
+
+    &-gtx {
+      grid-row: 1;
+      grid-column: 3;
+
+      .product-armour-g2-grid-card-text {
+        padding: 24px 0 0 30px;
+      }
+
+      .product-armour-g2-grid-card-title {
+        width: 220px;
+        color: #fff;
+        font-size: 21px;
+        line-height: 1.25;
+      }
+    }
+
+    &-batt {
+      grid-row: 2 / 4;
+      grid-column: 1;
+
+      .product-armour-g2-grid-card-text {
+        padding: 24px 0 0 30px;
+      }
+
+      .product-armour-g2-grid-card-title {
+        color: #fff;
+        font-size: 24px;
+        line-height: 1.02;
+      }
+    }
+
+    &-charge {
+      grid-row: 2 / 4;
+      grid-column: 3;
+
+      .product-armour-g2-grid-card-text {
+        padding: 24px 0 0 30px;
+      }
+
+      .product-armour-g2-grid-card-title {
+        color: #fff;
+        font-size: 24px;
+        line-height: 1.02;
+      }
+    }
+
+    &-airflow {
+      grid-row: 3;
+      grid-column: 2;
+      background: #fff;
+
+      .product-armour-g2-grid-card-text {
+        padding: 16px 0 0 30px;
+      }
+
+      .product-armour-g2-grid-card-title {
+        width: 240px;
+        color: #000;
+        font-size: 24px;
+        line-height: 1.1;
+      }
+    }
+
+    &-safety {
+      display: flex;
+      flex-direction: column;
+      grid-row: 2;
+      grid-column: 2;
+      gap: 21px;
+      align-items: center;
+      padding-top: 16px;
+      background: #fff;
+
+      .product-armour-g2-grid-card-text {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        align-items: center;
+        text-align: center;
+      }
+
+      .product-armour-g2-grid-card-title {
+        color: #000;
+        font-size: 24px;
+        line-height: 1;
+      }
+
+      .product-armour-g2-grid-card-subtitle {
+        color: #000;
+        font-size: 16px;
+        line-height: 1.35;
+        white-space: nowrap;
+      }
+    }
+
+    &-safety-imgs {
+      display: flex;
+      gap: 11px;
+    }
+
+    /* 圆角由 CSS 控制，素材本身是矩形；该值超过宽度一半，浏览器会 clamp 成胶囊端 */
+    &-safety-img {
+      display: block;
+      object-fit: cover;
+      width: 97.5px;
+      height: 130px;
+      border-radius: 52.097px;
+    }
+
+    @media screen and (max-width: 1450px) {
+      grid-template-rows: repeat(3, 163px);
+      grid-template-columns: 211px 202px 211px;
+      gap: 6px;
+      padding: 100px 305px 130px;
+
+      &-mtl {
+        .product-armour-g2-grid-card-text {
+          padding: 20px 0 0 20px;
+        }
+
+        .product-armour-g2-grid-card-title {
+          font-size: 15px;
+        }
+      }
+
+      &-mtl-flow-l,
+      &-mtl-flow-r {
+        top: 107px;
+        width: 43px;
+        height: 7px;
+      }
+
+      &-mtl-flow-l {
+        left: 86px;
+      }
+
+      &-mtl-flow-r {
+        left: 360px;
+      }
+
+      &-gtx {
+        .product-armour-g2-grid-card-text {
+          padding: 16px 0 0 20px;
+        }
+
+        .product-armour-g2-grid-card-title {
+          width: 143px;
+          font-size: 14px;
+        }
+      }
+
+      &-batt,
+      &-charge {
+        .product-armour-g2-grid-card-text {
+          padding: 16px 0 0 20px;
+        }
+
+        .product-armour-g2-grid-card-title {
+          font-size: 15px;
+        }
+      }
+
+      &-airflow {
+        .product-armour-g2-grid-card-text {
+          padding: 10px 0 0 20px;
+        }
+
+        .product-armour-g2-grid-card-title {
+          width: 156px;
+          font-size: 15px;
+        }
+      }
+
+      &-safety {
+        gap: 14px;
+        padding-top: 10px;
+
+        .product-armour-g2-grid-card-text {
+          gap: 3px;
+        }
+
+        .product-armour-g2-grid-card-title {
+          font-size: 15px;
+        }
+
+        .product-armour-g2-grid-card-subtitle {
+          font-size: 11px;
+        }
+      }
+
+      &-safety-imgs {
+        gap: 7px;
+      }
+
+      &-safety-img {
+        width: 63px;
+        height: 84px;
+        border-radius: 34px;
+      }
+    }
+
+    @media screen and (max-width: 1023px) {
+      grid-template-rows: 3.22rem 4.52rem 4.3rem 4.3rem;
+      grid-template-columns: 3.4rem 3.38rem;
+      gap: 0.12rem;
+      padding: 1.2rem 0.3rem 1rem;
+
+      &-mtl {
+        grid-row: 1;
+        grid-column: 1 / 3;
+
+        .product-armour-g2-grid-card-text {
+          padding: 0.36rem 0.24rem 0;
+        }
+
+        .product-armour-g2-grid-card-title {
+          width: 1.62rem;
+          font-size: 0.3rem;
+          line-height: 1.2;
+        }
+      }
+
+      &-mtl-flow-l,
+      &-mtl-flow-r {
+        top: 2.28rem;
+        width: 1.06rem;
+        height: 0.16rem;
+      }
+
+      &-mtl-flow-l {
+        left: 1.02rem;
+      }
+
+      &-mtl-flow-r {
+        left: 5.56rem;
+      }
+
+      &-charge {
+        grid-row: 2;
+        grid-column: 1 / 3;
+
+        .product-armour-g2-grid-card-text {
+          padding: 0.36rem 0.24rem 0;
+        }
+
+        .product-armour-g2-grid-card-title {
+          width: 2.9rem;
+          font-size: 0.3rem;
+          line-height: 1.2;
+        }
+      }
+
+      &-safety {
+        grid-row: 3;
+        grid-column: 1;
+        gap: 0;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 0.36rem 0.2rem;
+
+        .product-armour-g2-grid-card-text {
+          gap: 0.08rem;
+          align-items: flex-start;
+          text-align: left;
+        }
+
+        .product-armour-g2-grid-card-title {
+          font-size: 0.3rem;
+        }
+
+        .product-armour-g2-grid-card-subtitle {
+          font-size: 0.3rem;
+        }
+      }
+
+      &-safety-imgs {
+        gap: 0.08rem;
+        align-self: center;
+      }
+
+      &-safety-img {
+        width: 1.24rem;
+        height: 2.52rem;
+        border-radius: 1.04rem;
+      }
+
+      &-airflow {
+        grid-row: 3;
+        grid-column: 2;
+
+        .product-armour-g2-grid-card-text {
+          padding: 0.36rem 0.24rem 0;
+        }
+
+        .product-armour-g2-grid-card-title {
+          width: 2.9rem;
+          font-size: 0.3rem;
+          line-height: 1.2;
+        }
+      }
+
+      &-gtx {
+        grid-row: 4;
+        grid-column: 1;
+
+        .product-armour-g2-grid-card-text {
+          padding: 0.36rem 0.24rem 0;
+        }
+
+        .product-armour-g2-grid-card-title {
+          width: 2.9rem;
+          font-size: 0.3rem;
+          line-height: 1.2;
+        }
+      }
+
+      &-batt {
+        grid-row: 4;
+        grid-column: 2;
+
+        .product-armour-g2-grid-card-text {
+          padding: 0.36rem 0.24rem 0;
+        }
+
+        .product-armour-g2-grid-card-title {
+          width: 2.22rem;
+          font-size: 0.3rem;
+          line-height: 1.2;
+        }
+      }
+
+      .product-armour-g2-grid-card-title {
+        &-pc {
+          display: none;
+        }
+
+        &-mob {
+          display: inline;
+        }
+      }
+    }
+  }
+
+  /* ===== 04 电量（设计稿 PC 1:217 / MOB 1:981）=====
+     PC：全屏背景图 + 左侧单列（文字 + 数据）
+     MOB：文字在上白底，背景图压到底部 400 高，数据绝对定位到图左下 */
+  &-battery {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 1080px;
+
+    /* 左右留白相对页面中线（1920 下 = 409px），背景图 cover 居中裁切，二者同步 */
+    padding: 358px calc(50% - 551px);
+    color: #000;
+
+    picture {
+      position: absolute;
+      display: block;
+      inset: 0;
+    }
+
+    &-bg {
+      display: block;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+
+    &-text {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 471px;
+
+      &-main {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+    }
+
+    &-title {
+      width: 435px;
+      margin: 0;
+      font-size: 54px;
+      font-family: 'DinExp-Bold';
+      line-height: 1;
+    }
+
+    &-desc {
+      margin: 0;
+      font-size: 16px;
+      font-family: 'DinExp-Bold';
+      line-height: 1.3;
+    }
+
+    &-tips {
+      margin: 0;
+      color: rgb(0 0 0 / 50%);
+      font-size: 16px;
+      font-family: 'DinExp';
+      line-height: 1.3;
+    }
+
+    &-highlights {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 60px;
+      align-items: center;
+      margin-top: 60px;
+    }
+
+    &-hl {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+
+      /* 蓝绿渐变数字：CSS 实现，不烧进素材。
+         设计稿里数字与单位是同一个文本节点：基线对齐、中间无间距、共用一条渐变。
+         设计稿渐变实测在「大写字母顶→基线」上取 t 0.29→0.84；本字体 line-height:1 时
+         大写字母顶在盒高 15.83%、基线在 85.83%（数字决定行盒），据此换算出下面的色标。
+         行高与字号成比例，三档断点通用。font-size/line-height 置 0 去掉父级 strut */
+      &-value {
+        margin: 0;
+        background-image: linear-gradient(
+          180deg,
+          #1971c3 -21.08%,
+          #49ff61 106.19%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        font-size: 0;
+        line-height: 0;
+        white-space: nowrap;
+      }
+
+      &-num,
+      &-unit {
+        font-family: 'DinExp-Bold';
+        line-height: 1;
+      }
+
+      &-num {
+        font-size: 60px;
+      }
+
+      &-unit {
+        font-size: 30px;
+      }
+
+      &-label {
+        margin: 0;
+        font-size: 16px;
+        font-family: 'DinExp-Bold';
+        line-height: 1.3;
+        white-space: nowrap;
+      }
+    }
+
+    @media screen and (max-width: 1450px) {
+      height: 864px;
+      padding: 286px calc(50% - 441px);
+
+      &-text {
+        gap: 16px;
+        width: 377px;
+
+        &-main {
+          gap: 14px;
+        }
+      }
+
+      &-title {
+        width: 348px;
+        font-size: 43px;
+      }
+
+      &-desc,
+      &-tips {
+        font-size: 13px;
+      }
+
+      &-highlights {
+        gap: 48px;
+        margin-top: 48px;
+      }
+
+      &-hl {
+        gap: 5px;
+
+        &-num {
+          font-size: 48px;
+        }
+
+        &-unit {
+          font-size: 24px;
+        }
+
+        &-label {
+          font-size: 13px;
+        }
+      }
+    }
+
+    @media screen and (max-width: 1023px) {
+      align-items: center;
+      justify-content: flex-start;
+      height: 13.74rem;
+      padding: 1.2rem 0 0;
+
+      picture {
+        height: 8rem;
+        inset: auto 0 0;
+      }
+
+      &-text {
+        gap: 0.24rem;
+        width: 6.1rem;
+
+        &-main {
+          gap: 0.24rem;
+        }
+      }
+
+      &-title {
+        width: 5.04rem;
+        font-size: 0.6rem;
+      }
+
+      &-desc {
+        font-size: 0.32rem;
+      }
+
+      &-tips {
+        font-size: 0.3rem;
+        line-height: 1.35;
+      }
+
+      /* 数据块叠到底部图片区左下：section 底部即图片区底部 */
+      &-highlights {
+        position: absolute;
+        bottom: 0.48rem;
+        left: 0.7rem;
+        flex-direction: column;
+        gap: 0.48rem;
+        align-items: flex-start;
+        margin-top: 0;
+      }
+
+      &-hl {
+        gap: 0.04rem;
+
+        &-num {
+          font-size: 0.88rem;
+        }
+
+        &-unit {
+          font-size: 0.48rem;
+        }
+
+        &-label {
+          width: 2.2rem;
+          font-size: 0.26rem;
+          white-space: normal;
+        }
+      }
+    }
+  }
+
+  /* ===== 05 3A 快充（设计稿 PC 1:235 / MOB 1:999）=====
+     PC：左对齐，顺序 标题→描述→图→注释
+     MOB：居中，顺序 标题→描述→注释→图（用 order 重排，DOM 单套） */
+  &-charging {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    box-sizing: border-box;
+
+    /* 内容块（图宽 1050）在页面中水平居中（2026-09-11 用户要求；设计稿原为右缘对齐 1120 容器），
+       块内文字仍左对齐 */
+    padding: 150px 0 150px calc(50% - 525px);
+    background: #f5f5f5;
+    color: #000;
+
+    &-title {
+      order: 1;
+      width: 728px;
+      margin: 0;
+      font-size: 48px;
+      font-family: 'DinExp-Bold';
+      line-height: 1.05;
+    }
+
+    &-desc {
+      order: 2;
+      width: 728px;
+      margin: 18px 0 0;
+      font-size: 17px;
+      font-family: 'DinExp';
+      line-height: 1.35;
+    }
+
+    &-media {
+      display: block;
+      order: 3;
+      width: 1050px;
+      height: 600px;
+      margin-top: 40px;
+    }
+
+    &-img {
+      display: block;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+
+    &-tips {
+      order: 4;
+      margin: 40px 0 0;
+      color: rgb(0 0 0 / 50%);
+      font-size: 15px;
+      font-family: 'DinExp';
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    @media screen and (max-width: 1450px) {
+      padding: 110px 0 110px calc(50% - 360px);
+
+      &-title {
+        width: 582px;
+        font-size: 38px;
+      }
+
+      &-desc {
+        width: 582px;
+        margin-top: 10px;
+        font-size: 14px;
+      }
+
+      &-media {
+        width: 720px;
+        height: auto;
+        margin-top: 20px;
+      }
+
+      &-tips {
+        margin-top: 20px;
+        font-size: 12px;
+      }
+    }
+
+    @media screen and (max-width: 1023px) {
+      align-items: center;
+      padding: 1.6rem 0 1rem;
+
+      &-title {
+        width: 6.1rem;
+        font-size: 0.6rem;
+        line-height: 1;
+      }
+
+      &-desc {
+        width: 6.1rem;
+        margin-top: 0.24rem;
+        font-size: 0.34rem;
+      }
+
+      /* 移动端注释紧跟描述，图排到最后 */
+      &-tips {
+        order: 3;
+        width: 6.1rem;
+        margin-top: 0.24rem;
+        font-size: 0.3rem;
+        line-height: 1.35;
+        white-space: normal;
+      }
+
+      &-media {
+        order: 4;
+        width: 6.7rem;
+        height: 8rem;
+        margin-top: 0.64rem;
+      }
+    }
+  }
+
+  /* ===== 06 Pulse Mode 滚动缩窄揭示（设计稿 PC 1:242+1:243 / MOB 1:1006）=====
+     PC：container 为 flex，box 固定 50% 且 flex-shrink:0 初始被挤出视口，
+         GSAP 把 media 宽度 100%→50%，白底即被腾进来（详见 FlavorSection.jsx）
+     MOB：无动效，黑底内容在上、芯片图在下，且标题/图表/描述顺序与 PC 不同 */
+  &-flavor {
+    /* 用 % 而非 vw：有纵向滚动条时 100vw 比可视宽多 15px，会把白底右侧裁掉 */
+    &-container {
+      display: flex;
+      overflow: hidden;
+      width: 100%;
+      height: 100vh;
+    }
+
+    &-media {
+      display: block;
+      flex-shrink: 0;
+      overflow: hidden;
+      width: 100%;
+      height: 100%;
+    }
+
+    &-img {
+      display: block;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      object-position: center center;
+    }
+
+    &-box {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      width: 50%;
+      height: 100%;
+      background: #fff;
+    }
+
+    /* PC：Figma 中为 grid 叠放 + ml/mt 定位，这里用相对/绝对等价还原 */
+    &-content {
+      position: relative;
+      flex-shrink: 0;
+      width: 572px;
+      height: 540px;
+      margin-left: 92px;
+      color: #000;
+    }
+
+    &-text {
+      position: absolute;
+      top: 0;
+      left: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      width: 508px;
+    }
+
+    &-title {
+      margin: 0;
+      font-size: 48px;
+      font-family: 'DinExp-Bold';
+      line-height: 1;
+    }
+
+    &-desc {
+      margin: 0;
+      font-size: 16px;
+      font-family: 'DinExp';
+      line-height: 1.3;
+    }
+
+    &-chart {
+      position: absolute;
+      top: 218px;
+      left: 0;
+      display: block;
+      width: 572px;
+
+      &-img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    }
+
+    &-tips {
+      position: absolute;
+      top: 519px;
+      left: 25px;
+      width: 508px;
+      margin: 0;
+      color: rgb(0 0 0 / 50%);
+      font-size: 16px;
+      font-family: 'DinExp';
+      line-height: 1.3;
+    }
+
+    @media screen and (max-width: 1450px) {
+      &-content {
+        width: 458px;
+        height: 432px;
+        margin-left: 74px;
+      }
+
+      &-text {
+        left: 20px;
+        gap: 14px;
+        width: 406px;
+      }
+
+      &-title {
+        font-size: 38px;
+      }
+
+      &-desc {
+        font-size: 13px;
+      }
+
+      &-chart {
+        top: 174px;
+        width: 458px;
+      }
+
+      &-tips {
+        top: 415px;
+        left: 20px;
+        width: 406px;
+        font-size: 13px;
+      }
+    }
+
+    @media screen and (max-width: 1023px) {
+      &-container {
+        flex-direction: column-reverse;
+        width: 100%;
+        height: auto;
+      }
+
+      &-media {
+        width: 100%;
+        height: 6.42rem;
+      }
+
+      &-box {
+        display: block;
+        width: 100%;
+        height: auto;
+        padding: 1.2rem 0.3rem 0.8rem;
+        background: #000;
+      }
+
+      &-content {
+        position: static;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 6.9rem;
+        height: auto;
+        margin: 0 auto;
+        color: #fff;
+      }
+
+      /* 让标题与描述脱离分组，直接参与 content 的排序 */
+      &-text {
+        display: contents;
+      }
+
+      &-title {
+        order: 1;
+        width: 6.1rem;
+        font-size: 0.6rem;
+      }
+
+      &-chart {
+        position: static;
+        order: 2;
+        width: 100%;
+        margin-top: 0.8rem;
+      }
+
+      &-desc {
+        order: 3;
+        width: 6.1rem;
+        margin-top: 0.8rem;
+        font-size: 0.3rem;
+        line-height: 1.4;
+      }
+
+      &-tips {
+        position: static;
+        order: 4;
+        width: 6.1rem;
+        margin-top: 0.2rem;
+        color: rgb(255 255 255 / 50%);
+        font-size: 0.3rem;
+        line-height: 1.35;
+      }
+    }
+  }
+
+  &-mode {
+    padding: 150px 0 200px;
+    background: #fff;
+
+    &-inner {
+      width: 980px;
+      margin: 0 auto;
+    }
+
+    &-title {
+      width: 728px;
+      margin: 0 auto 48px;
+      color: #000;
+      font-size: 48px;
+      font-family: 'DinExp-Bold';
+      line-height: 1.05;
+      text-align: center;
+    }
+
+    &-cards {
+      display: flex;
+      gap: 20px;
+    }
+
+    &-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      box-sizing: border-box;
+      width: 480px;
+      height: 580px;
+      padding: 38px 40px;
+      background: #000;
+
+      /* 左下压黑，保证白字与橙字可读；设计稿为 12.875° 的线性渐变 */
+      &::after {
+        content: '';
+        position: absolute;
+        background: linear-gradient(
+          12.875deg,
+          rgb(0 0 0 / 80%) 5.2444%,
+          rgb(0 0 0 / 0%) 29.273%
+        );
+        inset: 0;
+      }
+
+      /* 背景图外层的 <picture> 也要脱离文档流，否则会作为第三个 flex 项参与
+         space-between，把标签行挤到卡片中部 */
+      > picture {
+        position: absolute;
+        inset: 0;
+      }
+
+      &-bg {
+        position: absolute;
+        display: block;
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+        inset: 0;
+      }
+
+      &-head {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+
+      &-name {
+        color: #fff;
+        font-size: 20px;
+        font-family: 'DinExp-Bold';
+        line-height: 1;
+        text-transform: uppercase;
+      }
+
+      /* 两张卡的滑块宽度不同（91.7 / 92.4），锁高度让固有比例决定宽度 */
+      &-slider {
+        display: block;
+        width: auto;
+        height: 14px;
+      }
+
+      &-list {
+        position: relative;
+        z-index: 1;
+        width: 164px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      &-item {
+        color: #fff;
+        font-size: 16px;
+        font-family: 'DinExp-Bold';
+        line-height: 1;
+
+        & + & {
+          margin-top: 8px;
+          padding-top: 8px;
+          border-top: 1px solid rgb(255 255 255 / 30%);
+        }
+
+        &-key {
+          color: #ff6a00;
+        }
+      }
+    }
+
+    @media screen and (max-width: 1450px) {
+      padding: 120px 0 160px;
+
+      &-inner {
+        width: 686px;
+      }
+
+      &-title {
+        width: 582px;
+        margin-bottom: 38px;
+        font-size: 38px;
+      }
+
+      &-cards {
+        gap: 14px;
+      }
+
+      &-card {
+        width: 336px;
+        height: 406px;
+        padding: 26px 28px;
+
+        &-head {
+          gap: 14px;
+        }
+
+        &-name {
+          font-size: 16px;
+        }
+
+        &-slider {
+          height: 11.2px;
+        }
+
+        &-list {
+          width: 114px;
+        }
+
+        &-item {
+          font-size: 12px;
+
+          & + & {
+            margin-top: 5px;
+            padding-top: 5px;
+          }
+        }
+      }
+    }
+
+    @media screen and (max-width: 1023px) {
+      padding: 1.6rem 0.3rem 1rem;
+
+      &-inner {
+        width: 100%;
+      }
+
+      &-title {
+        width: 6.1rem;
+        margin-bottom: 0.8rem;
+        font-size: 0.6rem;
+        line-height: 1;
+        text-align: left;
+      }
+
+      &-cards {
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+
+      &-card {
+        width: 100%;
+        height: 8.32rem;
+        padding: 0.6rem 0.4rem;
+
+        /* 移动端 DTL 卡的压黑渐变与其余三张不同（设计稿 1:1071）：15.83°、纯黑起 */
+        &--dtl::after {
+          background: linear-gradient(
+            15.826deg,
+            #000 7.8298%,
+            rgb(0 0 0 / 0%) 34.534%
+          );
+        }
+
+        &-head {
+          gap: 0.4rem;
+        }
+
+        &-name {
+          font-size: 0.4rem;
+        }
+
+        &-slider {
+          height: 0.28rem;
+        }
+
+        &-list {
+          width: 3.28rem;
+        }
+
+        &-item {
+          font-size: 0.28rem;
+
+          & + & {
+            margin-top: 0.2rem;
+            padding-top: 0.2rem;
+          }
+        }
+      }
+    }
+  }
+
+  &-leak {
+    padding: 150px 0 200px;
+    background: #f5f5f5;
+
+    &-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 1120px;
+      margin: 0 auto;
+    }
+
+    &-head {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: center;
+      width: 100%;
+      margin-bottom: 48px;
+    }
+
+    &-title {
+      width: 100%;
+      margin: 0;
+      color: #000;
+      font-size: 48px;
+      font-family: 'DinExp-Bold';
+      line-height: 1.05;
+      text-align: center;
+
+      /* 数据里的 \A 在这里折成空格，移动端才换行 */
+      white-space: nowrap;
+    }
+
+    &-desc {
+      width: 728px;
+      margin: 0;
+      color: #000;
+      font-size: 18px;
+      font-family: 'DinExp';
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    &-cards {
+      display: flex;
+      gap: 20px;
+      width: 100%;
+      margin-bottom: 48px;
+    }
+
+    &-card {
+      position: relative;
+      overflow: hidden;
+      box-sizing: border-box;
+      width: 360px;
+      height: 520px;
+      padding: 30px 50px;
+      background: #fff;
+
+      &-media {
+        position: absolute;
+        display: block;
+        inset: 0;
+      }
+
+      &-bg {
+        display: block;
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+      }
+
+      &-label {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        margin: 0;
+        color: #000;
+        font-size: 20px;
+        font-family: 'DinExp-Bold';
+        line-height: 1;
+      }
+    }
+
+    &-tips {
+      margin: 0;
+      color: rgb(0 0 0 / 50%);
+      font-size: 16px;
+      font-family: 'DinExp';
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    @media screen and (max-width: 1450px) {
+      padding: 120px 0 160px;
+
+      &-inner {
+        width: 728px;
+      }
+
+      &-head {
+        gap: 14px;
+        margin-bottom: 30px;
+      }
+
+      &-title {
+        font-size: 38px;
+      }
+
+      &-desc {
+        width: 582px;
+        font-size: 14px;
+      }
+
+      &-cards {
+        gap: 16px;
+        margin-bottom: 30px;
+      }
+
+      &-card {
+        width: 234px;
+        height: 338px;
+        padding: 20px 26px;
+
+        &-label {
+          font-size: 16px;
+        }
+      }
+
+      &-tips {
+        font-size: 13px;
+      }
+    }
+
+    @media screen and (max-width: 1023px) {
+      padding: 1.2rem 0.3rem 1rem;
+
+      &-inner {
+        width: 100%;
+      }
+
+      &-head {
+        gap: 0.24rem;
+        align-items: flex-start;
+        width: 6.1rem;
+        margin-bottom: 0.8rem;
+      }
+
+      &-title {
+        font-size: 0.6rem;
+        line-height: 1;
+        text-align: left;
+
+        /* 保留数据里的换行：Double Top | 之后另起一行 */
+        white-space: pre-line;
+      }
+
+      &-desc {
+        width: 100%;
+        font-size: 0.3rem;
+        line-height: 0.42rem;
+        text-align: left;
+      }
+
+      &-cards {
+        flex-direction: column;
+        gap: 0.24rem;
+        align-items: center;
+        margin-bottom: 0.48rem;
+      }
+
+      /* 设计稿里第 1 张卡的内边距比另两张少 10px，属稿内不一致，
+         这里统一取 30px，避免三卡堆叠时标签看起来没对齐 */
+      &-card {
+        width: 6.9rem;
+        height: 6rem;
+        padding: 0.6rem;
+
+        &-label {
+          font-size: 0.4rem;
+        }
+      }
+
+      &-tips {
+        width: 6.1rem;
+        font-size: 0.3rem;
+        line-height: 1.35;
+        white-space: normal;
+      }
+    }
+  }
+
+  &-lock {
+    padding: 150px 0 200px;
+    background: #fff;
+
+    &-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 978px;
+      margin: 0 auto;
+    }
+
+    &-head {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: center;
+      width: 100%;
+      margin-bottom: 48px;
+      color: #000;
+      text-align: center;
+    }
+
+    &-title {
+      margin: 0;
+      font-size: 48px;
+      font-family: 'DinExp-Bold';
+      line-height: 1;
+      letter-spacing: -1px;
+      text-transform: capitalize;
+    }
+
+    &-desc {
+      width: 782px;
+      margin: 0;
+      font-size: 18px;
+      font-family: 'DinExp';
+      line-height: 25px;
+    }
+
+    &-cards {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    &-card {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: flex-start;
+
+      /* 进入视口后才让第二帧开始轮播 */
+      &.appear .product-armour-g2-lock-frame-2 {
+        animation-play-state: running;
+      }
+    }
+
+    &-frames {
+      position: relative;
+      overflow: hidden;
+      width: 484px;
+      height: 595px;
+      background: #f5f5f5;
+    }
+
+    &-frame {
+      position: absolute;
+      display: block;
+      inset: 0;
+
+      &-img {
+        display: block;
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* 第二帧（LOCKED）叠在上层，opacity 由 keyframes 驱动。
+         周期 4s（2026-09-11 用户要求加快，原 6s）：每帧停约 1.67s、交叉淡变约 0.33s，
+         调速只改这里的时长，keyframes 按比例不用动 */
+      &-2 {
+        opacity: 0;
+        animation: armour-g2-lock-fade 4s ease-in-out infinite;
+        animation-play-state: paused;
+      }
+    }
+
+    @keyframes armour-g2-lock-fade {
+      0%,
+      41.67% {
+        opacity: 0;
+      }
+
+      50%,
+      91.67% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &-frame-2 {
+        opacity: 0;
+        animation: none;
+      }
+    }
+
+    &-caption {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: #000;
+      white-space: nowrap;
+    }
+
+    &-note {
+      margin: 0;
+      font-size: 18px;
+      font-family: 'DinExp';
+      line-height: 25px;
+    }
+
+    &-label {
+      margin: 0;
+      font-size: 20px;
+      font-family: 'DinExp-Bold';
+      line-height: 1.3;
+    }
+
+    @media screen and (max-width: 1450px) {
+      padding: 120px 0 160px;
+
+      &-inner {
+        width: 782px;
+      }
+
+      &-head {
+        gap: 14px;
+        margin-bottom: 38px;
+      }
+
+      &-title {
+        font-size: 38px;
+      }
+
+      &-desc {
+        width: 626px;
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      &-card {
+        gap: 16px;
+      }
+
+      &-frames {
+        width: 387px;
+        height: 476px;
+      }
+
+      &-caption {
+        gap: 8px;
+      }
+
+      &-note {
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      &-label {
+        font-size: 16px;
+      }
+    }
+
+    // @media screen and (max-width: 1300px) {
+    //   padding: 100px 0 120px;
+
+    //   &-inner {
+    //     width: 626px;
+    //   }
+
+    //   &-head {
+    //     gap: 9px;
+    //     margin-bottom: 24px;
+    //   }
+
+    //   &-title {
+    //     font-size: 36px;
+    //   }
+
+    //   &-desc {
+    //     width: 626px;
+    //     font-size: 13px;
+    //     line-height: 16px;
+    //   }
+
+    //   &-cards {
+    //     justify-content: center;
+    //     column-gap: 14px;
+    //   }
+
+    //   &-card {
+    //     gap: 10px;
+    //   }
+
+    //   &-frames {
+    //     width: 242px;
+    //     height: 297px;
+    //   }
+
+    //   &-caption {
+    //     gap: 4px;
+    //   }
+
+    //   &-note {
+    //     font-size: 13px;
+    //     line-height: 15px;
+    //   }
+
+    //   &-label {
+    //     font-size: 15px;
+    //   }
+    // }
+
+    @media screen and (max-width: 1023px) {
+      padding: 1.2rem 0.3rem 1rem 0.28rem;
+
+      &-inner {
+        width: 6.92rem;
+      }
+
+      &-head {
+        gap: 0.24rem;
+        align-items: flex-start;
+        width: 6.1rem;
+        margin-bottom: 0.8rem;
+        text-align: left;
+      }
+
+      &-title {
+        font-size: 0.6rem;
+        letter-spacing: 0;
+
+        /* 数据里的换行在移动端生效：Dual Safety Lock | 之后另起一行 */
+        white-space: pre-line;
+      }
+
+      &-desc {
+        width: 100%;
+        font-size: 0.3rem;
+        line-height: 0.42rem;
+      }
+
+      &-cards {
+        flex-direction: column;
+        gap: 1.2rem;
+        width: 100%;
+      }
+
+      &-card {
+        gap: 0.4rem;
+        width: 100%;
+      }
+
+      &-frames {
+        width: 100%;
+        height: 6rem;
+      }
+
+      &-caption {
+        gap: 0.12rem;
+        padding-left: 0.42rem;
+      }
+
+      &-note {
+        font-size: 0.3rem;
+        line-height: 1;
+      }
+
+      &-label {
+        font-size: 0.4rem;
+      }
+    }
+  }
+
+  &-guard {
+    padding: 150px 0 200px;
+    background: #000;
+
+    &-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 1120px;
+      margin: 0 auto;
+    }
+
+    &-title {
+      width: 100%;
+      margin: 0 0 48px;
+      color: #fff;
+      font-size: 48px;
+      font-family: 'DinExp-Bold';
+      line-height: 1;
+      text-align: center;
+    }
+
+    &-cards {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    /* 大卡：底色 + 底部橙色椭圆辉光。椭圆半径与圆心都用百分比，
+       PC/移动两端设计稿换算下来完全一致，一套值通吃 */
+    &-card {
+      display: flex;
+      flex: 1 0 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-sizing: border-box;
+      min-width: 0;
+      height: 340px;
+      padding: 60px 0 40px;
+      background:
+        radial-gradient(
+          ellipse 333.6% 68.1% at 51.6% 104.3%,
+          rgb(255 78 0 / 70%) 0%,
+          rgb(191 59 0 / 52.5%) 8.61%,
+          rgb(128 39 0 / 35%) 17.22%,
+          rgb(64 20 0 / 17.5%) 25.82%,
+          rgb(0 0 0 / 0%) 34.43%
+        ),
+        #161616;
+      box-shadow: inset 0 0 12px 0 rgb(255 78 0 / 45%);
+
+      &-icon {
+        display: block;
+        width: 120px;
+        height: 120px;
+      }
+
+      &-text {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+        width: 100%;
+      }
+
+      &-title {
+        width: 100%;
+        margin: 0;
+        color: #fff;
+        font-size: 20px;
+        font-family: 'DinExp-Bold';
+        line-height: 1.3;
+        text-align: center;
+      }
+
+      &-desc {
+        width: 291px;
+        margin: 0;
+        color: rgb(255 255 255 / 60%);
+        font-size: 16px;
+        font-family: 'DinExp';
+        line-height: 1.5;
+        text-align: center;
+      }
+    }
+
+    &-minis {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      margin-bottom: 48px;
+    }
+
+    &-mini {
+      display: flex;
+      flex: 1 0 0;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      min-width: 0;
+      height: 200px;
+      background: #161616;
+      box-shadow: inset 0 0 8px 0 rgb(255 78 0 / 45%);
+
+      &-icon {
+        display: block;
+        width: 80px;
+        height: 80px;
+      }
+
+      &-label {
+        width: 180px;
+        margin: 0;
+        color: #fff;
+        font-size: 20px;
+        font-family: 'DinExp-Bold';
+        line-height: 1.2;
+        text-align: center;
+      }
+
+      /* Battery Low：图标竖长、比另四张靠上，且设计稿里略偏右于卡片中线 */
+      &--tall {
+        gap: 13.9px;
+        justify-content: flex-start;
+        padding-top: 21.9px;
+
+        .product-armour-g2-guard-mini-icon {
+          width: 44px;
+          height: 112.2px;
+          margin-left: 14px;
+        }
+      }
+    }
+
+    &-tips {
+      margin: 0;
+      color: rgb(255 255 255 / 50%);
+      font-size: 16px;
+      font-family: 'DinExp';
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    @media screen and (max-width: 1450px) {
+      padding: 120px 0 160px;
+
+      &-card {
+        box-shadow: inset 0 0 10px 0 rgb(255 78 0 / 45%);
+      }
+
+      &-mini {
+        box-shadow: inset 0 0 6px 0 rgb(255 78 0 / 45%);
+      }
+
+      &-inner {
+        width: 896px;
+      }
+
+      &-title {
+        margin-bottom: 38px;
+        font-size: 38px;
+      }
+
+      &-cards {
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      &-card {
+        height: 272px;
+        padding: 48px 0 32px;
+
+        &-icon {
+          width: 96px;
+          height: 96px;
+        }
+
+        &-text {
+          gap: 8px;
+        }
+
+        &-title {
+          font-size: 16px;
+        }
+
+        &-desc {
+          width: 233px;
+          font-size: 13px;
+        }
+      }
+
+      &-minis {
+        gap: 8px;
+        margin-bottom: 38px;
+      }
+
+      &-mini {
+        gap: 16px;
+        height: 160px;
+
+        &-icon {
+          width: 64px;
+          height: 64px;
+        }
+
+        &-label {
+          width: 144px;
+          font-size: 16px;
+        }
+
+        &--tall {
+          gap: 11.1px;
+          padding-top: 17.5px;
+
+          .product-armour-g2-guard-mini-icon {
+            width: 35.2px;
+            height: 89.8px;
+            margin-left: 11.2px;
+          }
+        }
+      }
+
+      &-tips {
+        font-size: 13px;
+      }
+    }
+
+    @media screen and (max-width: 1023px) {
+      padding: 1.2rem 0.42rem 1.62rem 0.44rem;
+
+      &-inner {
+        align-items: flex-start;
+        width: 100%;
+      }
+
+      /* 设计稿里标题块 305 是居中的、卡片块 332 是满宽的，故此处居中而非左贴边 */
+      &-title {
+        align-self: center;
+        width: 6.1rem;
+        margin-bottom: 0.8rem;
+        font-size: 0.6rem;
+        text-align: left;
+      }
+
+      &-cards {
+        flex-direction: column;
+        gap: 0.24rem;
+        margin-bottom: 0.28rem;
+      }
+
+      &-card {
+        height: auto;
+        padding: 0.8rem 0;
+
+        &-icon {
+          width: 1.2rem;
+          height: 1.2rem;
+        }
+
+        &-text {
+          gap: 0.16rem;
+          margin-top: 0.4rem;
+        }
+
+        &-title {
+          font-size: 0.36rem;
+        }
+
+        &-desc {
+          width: 5.82rem;
+          font-size: 0.26rem;
+          line-height: 1.3;
+        }
+      }
+
+      /* 5 张小卡两列铺排，最后一张独占左列 */
+      &-minis {
+        flex-wrap: wrap;
+        gap: 0.24rem;
+        margin-bottom: 0;
+      }
+
+      &-mini {
+        flex: 0 0 calc(50% - 0.12rem);
+        gap: 0.4rem;
+        height: 3rem;
+        box-shadow: inset 0 0 12px 0 rgb(255 78 0 / 45%);
+
+        &-icon {
+          width: 1rem;
+          height: 1rem;
+        }
+
+        &-label {
+          width: 3rem;
+          font-size: 0.3rem;
+        }
+
+        &--tall {
+          gap: 0.21rem;
+          padding-top: 0.32rem;
+
+          .product-armour-g2-guard-mini-icon {
+            width: 0.706rem;
+            height: 1.8rem;
+            margin-left: 0.262rem;
+          }
+        }
+      }
+
+      /* 移动端设计稿无脚注 */
+      &-tips {
+        display: none;
+      }
+    }
+  }
+
+  &-theme {
+    padding: 150px 0 200px;
+    background: #fff;
+
+    &-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 980px;
+      margin: 0 auto;
+    }
+
+    &-head {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: center;
+      width: 100%;
+      margin-bottom: 48px;
+      color: #000;
+      text-align: center;
+    }
+
+    &-title {
+      width: 728px;
+      margin: 0;
+      font-size: 48px;
+      font-family: 'DinExp-Bold';
+      line-height: 1;
+    }
+
+    &-desc {
+      width: 680px;
+      margin: 0;
+      font-size: 16px;
+      font-family: 'DinExp';
+      line-height: 1.3;
+    }
+
+    &-cards {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+
+    &-card {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: flex-start;
+      width: 485px;
+
+      &-media {
+        display: block;
+        overflow: hidden;
+        width: 100%;
+        height: 540px;
+      }
+
+      &-img {
+        display: block;
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+      }
+
+      &-caption {
+        width: 100%;
+        margin: 0;
+        color: #000;
+        font-size: 20px;
+        font-family: 'DinExp-Bold';
+        line-height: 1.35;
+      }
+    }
+
+    @media screen and (max-width: 1450px) {
+      padding: 105px 0 140px;
+
+      &-inner {
+        width: 654px;
+      }
+
+      &-head {
+        gap: 13px;
+        margin-bottom: 30px;
+      }
+
+      &-title {
+        width: 582px;
+        font-size: 38px;
+      }
+
+      &-desc {
+        width: 544px;
+        font-size: 13px;
+      }
+
+      &-cards {
+        gap: 8px;
+      }
+
+      &-card {
+        gap: 14px;
+        width: 320px;
+
+        &-media {
+          height: 368px;
+        }
+
+        &-caption {
+          font-size: 14px;
+        }
+      }
+    }
+
+    @media screen and (max-width: 1023px) {
+      padding: 1.6rem 0 1rem;
+
+      &-inner {
+        width: 100%;
+      }
+
+      &-head {
+        gap: 0.24rem;
+        align-items: flex-start;
+        width: 6.1rem;
+        margin-bottom: 0.8rem;
+        text-align: left;
+      }
+
+      &-title {
+        width: 100%;
+        font-size: 0.6rem;
+      }
+
+      &-desc {
+        width: 100%;
+        font-size: 0.3rem;
+        line-height: 0.42rem;
+      }
+
+      &-cards {
+        flex-direction: column;
+        gap: 1.2rem;
+        align-items: center;
+      }
+
+      /* 图 346 与说明 305 各自居中于 375，宽度分别设在子元素上 */
+      &-card {
+        gap: 0.4rem;
+        align-items: center;
+        width: 100%;
+
+        &-media {
+          width: 6.92rem;
+          height: 6rem;
+        }
+
+        &-caption {
+          width: 6.1rem;
+          font-size: 0.4rem;
+          line-height: 1.3;
+        }
+      }
+    }
+  }
+
+  &-mesh {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    height: 890px;
+    background: #000;
+
+    &-media {
+      position: absolute;
+      display: block;
+      inset: 0;
+
+      /* 设计稿三段渐变：顶/底压黑 + 左侧压暗 70%（保证文案可读），不烧进素材 */
+      &::after {
+        content: '';
+        position: absolute;
+        background:
+          linear-gradient(180deg, #000 4.13%, rgb(0 0 0 / 0%) 24.174%),
+          linear-gradient(180deg, rgb(0 0 0 / 0%) 78.855%, #000 96.834%),
+          linear-gradient(
+            270deg,
+            rgb(0 0 0 / 0%) 33.827%,
+            rgb(0 0 0 / 70%) 64.157%
+          );
+        inset: 0;
+      }
+    }
+
+    &-bg {
+      display: block;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      object-position: center center;
+    }
+
+    /* 水平位置相对页面中线（1920 下 = 400px），与居中裁切的背景图同步 */
+    &-body {
+      position: absolute;
+      top: calc(50% - 22px);
+      left: calc(50% - 560px);
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+      width: 433px;
+      transform: translateY(-50%);
+    }
+
+    &-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    &-logo {
+      display: block;
+      width: 136px;
+      height: 46px;
+      margin-bottom: 30px;
+    }
+
+    &-title {
+      width: 100%;
+      margin: 0 0 24px;
+      color: #fff;
+      font-size: 48px;
+      font-family: 'DinExp-Bold';
+      line-height: 52px;
+    }
+
+    &-desc {
+      width: 100%;
+      margin: 0 0 24px;
+      color: rgb(255 255 255 / 60%);
+      font-size: 16px;
+      font-family: 'DinExp';
+      line-height: 1.5;
+    }
+
+    &-tips {
+      margin: 0;
+      color: rgb(255 255 255 / 50%);
+      font-size: 16px;
+      font-family: 'DinExp';
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    &-stats {
+      display: flex;
+      gap: 80px;
+      align-items: center;
+    }
+
+    &-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: flex-start;
+
+      &-value {
+        display: flex;
+        gap: 4px;
+        align-items: flex-end;
+        width: 112px;
+      }
+
+      /* font-size: 0 消掉 span 之间的空白节点，尺寸全由内部 span 决定 */
+      &-num {
+        margin: 0;
+        color: #ff6a00;
+        font-size: 0;
+        font-family: 'DinExp-Bold';
+        line-height: 0;
+        white-space: nowrap;
+      }
+
+      &-int {
+        font-size: 60px;
+        line-height: 1.05;
+      }
+
+      &-unit {
+        font-size: 20px;
+        line-height: 1.05;
+      }
+
+      &-arrow {
+        display: block;
+        flex-shrink: 0;
+        width: 20.321px;
+        height: 45.423px;
+
+        &-img {
+          display: block;
+          width: 100%;
+          height: 100%;
+        }
+      }
+
+      &-label {
+        margin: 0;
+        color: #fff;
+        font-size: 16px;
+        font-family: 'DinExp-Bold';
+        line-height: 1;
+        white-space: nowrap;
+      }
+    }
+
+    @media screen and (max-width: 1450px) {
+      height: 712px;
+
+      &-body {
+        top: calc(50% - 18px);
+        left: calc(50% - 448px);
+        gap: 48px;
+        width: 346px;
+      }
+
+      &-logo {
+        width: 109px;
+        height: 37px;
+        margin-bottom: 24px;
+      }
+
+      &-title {
+        margin-bottom: 19px;
+        font-size: 38px;
+        line-height: 42px;
+      }
+
+      &-desc {
+        margin-bottom: 19px;
+        font-size: 13px;
+      }
+
+      &-tips {
+        font-size: 13px;
+      }
+
+      &-stats {
+        gap: 64px;
+      }
+
+      &-stat {
+        gap: 13px;
+
+        &-value {
+          gap: 3px;
+          width: 90px;
+        }
+
+        &-int {
+          font-size: 48px;
+        }
+
+        &-unit {
+          font-size: 16px;
+        }
+
+        &-arrow {
+          width: 16.257px;
+          height: 36.338px;
+        }
+
+        &-label {
+          font-size: 13px;
+        }
+      }
+    }
+
+    @media screen and (max-width: 1023px) {
+      display: grid;
+      grid-template-rows: auto 7.8rem;
+      grid-template-columns: 100%;
+      height: auto;
+
+      &-media {
+        position: relative;
+        grid-row: 2;
+        grid-column: 1;
+        inset: auto;
+
+        &::after {
+          background: linear-gradient(
+            0deg,
+            rgb(0 0 0 / 0%) 84.957%,
+            #000 102.6%
+          );
+        }
+      }
+
+      /* 拆组：让文案落到第 1 行、数据与图片同格叠放 */
+      &-body {
+        display: contents;
+      }
+
+      &-text {
+        grid-row: 1;
+        grid-column: 1;
+        width: 6.1rem;
+        margin: 0 auto;
+        padding: 1.6rem 0 0.8rem;
+      }
+
+      &-logo {
+        width: 2.72rem;
+        height: 0.92rem;
+        margin-bottom: 0.48rem;
+      }
+
+      &-title {
+        margin-bottom: 0.24rem;
+        font-size: 0.6rem;
+        line-height: 1;
+      }
+
+      &-desc {
+        margin-bottom: 0.24rem;
+        color: #fff;
+        font-size: 0.3rem;
+        line-height: 1.5;
+      }
+
+      &-tips {
+        font-size: 0.3rem;
+        line-height: 1.3;
+        white-space: normal;
+      }
+
+      &-stats {
+        z-index: 1;
+        grid-row: 2;
+        grid-column: 1;
+        gap: 0.88rem;
+        align-self: start;
+        padding-left: 0.7rem;
+      }
+
+      &-stat {
+        gap: 0.08rem;
+
+        &-value {
+          gap: 0.12rem;
+          width: auto;
+        }
+
+        &-int {
+          font-size: 0.88rem;
+          line-height: 1;
+        }
+
+        &-unit {
+          font-size: 0.48rem;
+          line-height: 1;
+        }
+
+        &-arrow {
+          width: 0.28rem;
+          height: 0.48rem;
+          margin-bottom: 0.124rem;
+        }
+
+        &-label {
+          font-size: 0.26rem;
+        }
+      }
+    }
+  }
+
+  &-end {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+    align-items: center;
+    padding: 160px 0 200px;
+    background: #f2f2f2;
+
+    &-title {
+      width: 100%;
+      margin: 0;
+      color: #000;
+      font-size: 48px;
+      font-family: 'DinExp-Bold';
+      line-height: 1.08;
+      text-align: center;
+    }
+
+    &-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 780px;
+    }
+
+    &-img {
+      display: block;
+      object-fit: cover;
+      width: 340px;
+      height: 480px;
+    }
+
+    &-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    &-tag {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      height: 36px;
+      padding: 0 15px;
+      border: 1px solid rgb(68 68 68 / 50%);
+      color: #666;
+      font-size: 15px;
+      font-family: 'DinExp';
+      line-height: 20px;
+      white-space: nowrap;
+    }
+
+    /* 产品页固定的 Check Specs 按钮：设计稿未画，尺寸配色与 ui-v4 EndProduct 一致 */
+    &-btn {
+      margin-top: 30px;
+      padding: 11px 32px;
+      border: 0;
+      border-radius: 0;
+      background: #000;
+      color: #fff;
+      font: inherit;
+      font-size: 16px;
+      font-family: 'DinExp';
+      line-height: normal;
+      cursor: pointer;
+
+      &:hover {
+        color: #0f0;
+      }
+    }
+
+    @media screen and (max-width: 1450px) {
+      gap: 17px;
+      padding: 128px 0 160px;
+
+      &-title {
+        font-size: 38px;
+      }
+
+      &-body {
+        width: 624px;
+      }
+
+      &-img {
+        width: 272px;
+        height: 384px;
+      }
+
+      &-tags {
+        gap: 10px;
+      }
+
+      &-tag {
+        height: 29px;
+        padding: 0 12px;
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      &-btn {
+        margin-top: 24px;
+        padding: 9px 26px;
+      }
+    }
+
+    @media screen and (max-width: 1023px) {
+      gap: 0.2rem;
+      padding: 1.2rem 0.4rem 1.6rem;
+
+      &-title {
+        font-size: 0.5rem;
+        line-height: 1.1;
+      }
+
+      &-body {
+        width: 100%;
+      }
+
+      /* 设计稿图框 340 比内容区 335 宽，左右各溢出 2.5px。
+         全局有 img{max-width:100%}，需显式解除才能溢出 */
+      &-img {
+        flex-shrink: 0;
+        width: 6.8rem;
+        max-width: none;
+        height: 9.6rem;
+      }
+
+      &-tags {
+        gap: 0.213rem;
+        width: 6.7rem;
+      }
+
+      &-tag {
+        height: auto;
+        padding: 0.142rem 0.213rem;
+        font-size: 0.267rem;
+        line-height: 0.356rem;
+      }
+
+      &-btn {
+        margin-top: 0.8rem;
+        padding: 0.22rem 0.8rem;
+        font-size: 0.3rem;
+      }
+    }
+  }
+
+  &-compare {
+    padding: 150px 0;
+    background: #fff;
+
+    &-title {
+      width: 1120px;
+      margin: 0 auto 48px;
+      color: #000;
+      font-size: 48px;
+      font-family: 'DinExp-Bold';
+      line-height: 1;
+      text-align: center;
+    }
+
+    &-cols {
+      display: flex;
+      width: 1120px;
+      margin: 0 auto;
+    }
+
+    &-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: center;
+      box-sizing: border-box;
+      width: 280px;
+      padding: 20px 0 30px;
+      border: 1px solid #f2f2f2;
+
+      &--alt {
+        background: #f2f2f2;
+      }
+    }
+
+    &-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+      justify-content: flex-end;
+      box-sizing: border-box;
+      width: 208px;
+      height: 350px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgb(0 0 0 / 10%);
+    }
+
+    /* PC 锁宽：四张图各自的固有比例决定高度，底部随 justify-end 对齐 */
+    &-device {
+      display: block;
+      width: 78px;
+      height: auto;
+    }
+
+    &-name {
+      box-sizing: border-box;
+      width: 100%;
+      margin: 0;
+      padding: 10px;
+      color: #000;
+      font-size: 20px;
+      font-family: 'DinExp-Bold';
+      line-height: 1;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    &-features {
+      width: 208px;
+    }
+
+    &-feature {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-sizing: border-box;
+      height: 74px;
+      padding: 10px;
+
+      &-text {
+        width: 100%;
+        margin: 0;
+        color: #000;
+        font-size: 17px;
+        font-family: 'DinExp-Bold';
+        line-height: 1.1;
+        text-align: center;
+
+        /* 两端都按数据里的 \n 断行，与设计稿逐格一致（自动折行受字体渲染影响，各机器结果不同） */
+        white-space: pre-line;
+
+        /* 个别格子两端断行不同时，数据里用 textMob 另给移动端文案，按端切换 */
+        &-mob {
+          display: none;
+        }
+      }
+
+      &-icon {
+        position: absolute;
+        top: 25.5px;
+        right: 10px;
+        display: block;
+        width: 13px;
+        height: 26.54px;
+      }
+    }
+
+    @media screen and (max-width: 1450px) {
+      padding: 120px 0;
+
+      &-title {
+        width: 896px;
+        margin-bottom: 38px;
+        font-size: 38px;
+      }
+
+      &-cols {
+        width: 896px;
+      }
+
+      &-col {
+        gap: 14px;
+        width: 224px;
+        padding: 16px 0 24px;
+      }
+
+      &-info {
+        gap: 16px;
+        width: 166px;
+        height: 280px;
+        padding-bottom: 16px;
+      }
+
+      &-device {
+        width: 62px;
+      }
+
+      &-name {
+        padding: 8px;
+        font-size: 16px;
+      }
+
+      &-features {
+        width: 166px;
+      }
+
+      &-feature {
+        height: 59px;
+        padding: 8px;
+
+        &-text {
+          font-size: 14px;
+        }
+
+        &-icon {
+          top: 20.4px;
+          right: 8px;
+          width: 10.4px;
+          height: 21.2px;
+        }
+      }
+    }
+
+    @media screen and (max-width: 1023px) {
+      padding: 1.6rem 0;
+
+      /* 移动端设计稿（1:1603）底色 #fafafa，PC（1:820）为白 */
+      background: #fafafa;
+
+      &-title {
+        width: 6.1rem;
+        margin: 0 0 0.8rem 0.7rem;
+        font-size: 0.6rem;
+        line-height: 1.033;
+        text-align: center;
+      }
+
+      &-cols {
+        flex-wrap: wrap;
+        width: 6.88rem;
+      }
+
+      &-col {
+        gap: 0.4rem;
+        align-items: flex-start;
+        width: 3.44rem;
+        padding: 0.4rem 0.34rem;
+        border-color: rgb(0 0 0 / 10%);
+      }
+
+      &-info {
+        gap: 0.56rem;
+        width: 2.76rem;
+        height: 4.96rem;
+        padding-bottom: 0.4rem;
+      }
+
+      /* 移动端锁高：画框宽度随各设备比例自适应 */
+      &-device {
+        width: auto;
+        height: 3.68rem;
+      }
+
+      &-name {
+        padding: 0;
+        font-size: 0.34rem;
+      }
+
+      &-features {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        width: 2.76rem;
+      }
+
+      &-feature {
+        height: 0.8rem;
+        padding: 0;
+
+        /* 文本框比列内容区宽 14px，设计稿是左右各溢出 7px 居中 */
+        &-text {
+          width: 3.04rem;
+          margin: 0 -0.14rem;
+          font-size: 0.26rem;
+
+          &-pc {
+            display: none;
+          }
+
+          /* 设计稿里这类格子移动端是单行，不许折行 */
+          &-mob {
+            display: inline;
+            white-space: nowrap;
+          }
+        }
+
+        &-icon {
+          top: 0.16rem;
+          right: -0.12rem;
+          width: 0.235rem;
+          height: 0.48rem;
+        }
+      }
+    }
+  }
+
+  &-pod-compatible {
+    padding: 150px 0 200px;
+    background: #000;
+
+    &-title {
+      width: 854px;
+      margin: 0 auto 48px;
+      color: rgb(255 255 255 / 90%);
+      font-size: 48px;
+      font-family: 'DinExp-Bold';
+      line-height: 1.08;
+      text-align: center;
+    }
+
+    &-list {
+      width: 964px;
+      margin: 0 auto;
+    }
+
+    /* Pod 与各线圈组是同级 flex 子项，移动端靠 flex-wrap 绕排 */
+    &-item {
+      display: flex;
+      align-items: flex-start;
+      box-sizing: border-box;
+      width: 100%;
+      margin-bottom: 16px;
+      padding: 42.5px 33px;
+      background: #2b2b2b;
+      column-gap: 37px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    &-pod {
+      display: flex;
+      flex-shrink: 0;
+      flex-direction: column;
+      gap: 15px;
+      align-items: center;
+      width: 160px;
+      margin-right: 23px;
+      padding: 24px 0;
+
+      &-media {
+        display: block;
+        width: 160px;
+        height: 162px;
+      }
+
+      &-img {
+        display: block;
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+        object-position: bottom;
+      }
+
+      &-title {
+        width: 100%;
+        margin: 0;
+        color: rgb(255 255 255 / 90%);
+        font-size: 19px;
+        font-family: 'DinExp-Bold';
+        line-height: 1.06;
+        text-align: center;
+      }
+    }
+
+    &-coil-group {
+      display: flex;
+      flex-shrink: 0;
+      gap: 2px;
+      padding-top: 10.5px;
+    }
+
+    &-coil {
+      width: 58px;
+      text-align: center;
+
+      &-tag {
+        height: 18px;
+        margin: 0;
+        color: red;
+        font-size: 17px;
+        font-family: 'DinExp';
+        line-height: 1.05;
+      }
+
+      &-img {
+        display: block;
+        object-fit: cover;
+        width: 58px;
+        height: 86px;
+        margin-top: 11.5px;
+      }
+
+      &-ohm {
+        margin: 25px 0 0;
+        color: rgb(255 255 255 / 90%);
+        font-size: 19px;
+        font-family: 'DinExp-Bold';
+        line-height: 28px;
+      }
+
+      /* 「Dual\A Mesh」在数据里带换行，这里保留 */
+      &-tech {
+        margin: 10px 0 0;
+        color: red;
+        font-size: 17px;
+        font-family: 'DinExp';
+        line-height: 1.05;
+        white-space: pre-line;
+      }
+    }
+
+    @media screen and (max-width: 1450px) {
+      padding: 120px 0 160px;
+
+      &-title {
+        width: 683px;
+        margin-bottom: 38px;
+        font-size: 38px;
+      }
+
+      &-list {
+        width: 771px;
+      }
+
+      &-item {
+        margin-bottom: 13px;
+        padding: 34px 26px;
+        column-gap: 30px;
+      }
+
+      &-pod {
+        gap: 12px;
+        width: 128px;
+        margin-right: 18px;
+        padding: 19px 0;
+
+        &-media {
+          width: 128px;
+          height: 130px;
+        }
+
+        &-title {
+          font-size: 15px;
+        }
+      }
+
+      &-coil-group {
+        padding-top: 8px;
+      }
+
+      &-coil {
+        width: 46px;
+
+        &-tag {
+          height: 14px;
+          font-size: 14px;
+        }
+
+        &-img {
+          width: 46px;
+          height: 69px;
+          margin-top: 9px;
+        }
+
+        &-ohm {
+          margin-top: 20px;
+          font-size: 15px;
+          line-height: 22px;
+        }
+
+        &-tech {
+          margin-top: 8px;
+          font-size: 14px;
+        }
+      }
+    }
+
+    @media screen and (max-width: 1023px) {
+      padding: 1.2rem 0 0;
+
+      &-title {
+        width: 6.1rem;
+        margin: 0 0 0.8rem 0.7rem;
+        font-size: 0.6rem;
+        line-height: 1.1;
+        text-align: left;
+      }
+
+      &-list {
+        width: 100%;
+      }
+
+      /* 线圈组绕着 Pod 换行铺排；一行放不下就整组换到下一行 */
+      &-item {
+        flex-wrap: wrap;
+        gap: 0.36rem 0.1rem;
+        margin-bottom: 0.46rem;
+        padding: 0.48rem 0.32rem;
+      }
+
+      &-pod {
+        gap: 0.4rem;
+        align-items: flex-start;
+        width: 3.9rem;
+        margin-right: 0;
+        padding: 0;
+
+        &-media {
+          width: 2.38rem;
+          height: 2.78rem;
+          margin-left: 0.29rem;
+        }
+
+        &-title {
+          width: 2.96rem;
+          font-size: 0.38rem;
+          line-height: 1.3;
+        }
+      }
+
+      &-coil-group {
+        gap: 0;
+        padding-top: 0;
+      }
+
+      &-coil {
+        width: 1.16rem;
+
+        /* 设计稿里成对线圈是重叠 5px 排的（图两侧本就留白） */
+        & + & {
+          margin-left: -0.1rem;
+        }
+
+        &-tag {
+          height: 0.34rem;
+          font-size: 0.3rem;
+          line-height: 0.34rem;
+        }
+
+        &-img {
+          width: 1.16rem;
+          height: 1.66rem;
+          margin-top: 0.02rem;
+        }
+
+        &-ohm {
+          margin-top: 0.496rem;
+          font-size: 0.36rem;
+          line-height: 0.52rem;
+        }
+
+        &-tech {
+          margin-top: 0.042rem;
+          font-size: 0.3rem;
+          line-height: 1.4;
+        }
+      }
+    }
+  }
+
+  .spec-content .f li:nth-child(2) {
+    margin-right: 60px;
+  }
+
+  .spec-content .f > .d:nth-child(2) {
+    .colors.s-hide {
+      width: 108%;
+      margin-left: -4%;
+    }
+  }
+
+  .spec-content .f > .d:nth-child(3) {
+    .colors.s-hide {
+      width: 108.6%;
+      margin-left: -3.6%;
+    }
+  }
+
+  .spec-content .l img {
+    margin-bottom: 10px;
+  }
+
+  /* 规格页 1024–1450：共享样式（product.css / common.css）只有 1920 与 ≤1023 两档，
+     这一档会整页按 1920 尺寸显示（实测 1440 与 1920 的内容高度同为 3962px）。
+     这里按设计稿 0.8 倍补一份数值，且整段限定在 .product-armour-g2 内，
+     其他产品页的规格页不受影响。工具类带 !important，故覆盖也需带。 */
+  @media screen and (min-width: 1024px) and (max-width: 1450px) {
+    .spec-content {
+      padding-top: 48px;
+
+      .card {
+        width: 896px;
+        max-width: 896px;
+      }
+
+      ul {
+        padding: 48px 0;
+      }
+
+      ul li {
+        line-height: 18px;
+      }
+
+      ul li:first-child {
+        width: 272px;
+        line-height: 22px;
+      }
+
+      ul:not(.f) li img:not(:first-child) {
+        margin-top: 26px;
+      }
+
+      ul .d {
+        padding-right: 48px;
+
+        p {
+          max-width: 504px;
+          line-height: 18px;
+        }
+
+        .kit {
+          margin-bottom: 19px;
+        }
+      }
+
+      .t {
+        padding: 56px 0 40px;
+
+        li {
+          line-height: 26px;
+        }
+      }
+
+      .t li:first-child,
+      .f li:first-child {
+        width: 160px;
+      }
+
+      .f li {
+        padding-right: 24px;
+
+        p {
+          line-height: 18px;
+        }
+      }
+
+      .f li:nth-child(2) {
+        margin-right: 48px;
+      }
+
+      .f img,
+      .f .colors {
+        max-width: 504px;
+      }
+
+      .f .colors .item {
+        font-size: 12px !important;
+      }
+
+      .l img {
+        width: 208px;
+        margin-bottom: 8px;
+      }
+
+      .package-list img {
+        margin-bottom: 64px;
+      }
+
+      .f_28 {
+        font-size: 22px !important;
+      }
+
+      .f_24 {
+        font-size: 19px !important;
+        line-height: 26px;
+      }
+
+      .f_15 {
+        font-size: 12px !important;
+      }
+
+      .mb_10 {
+        margin-bottom: 8px !important;
+      }
+    }
+  }
+
+  @media screen and (max-width: 1023px) {
+    .spec-content .f > .d:nth-child(2) {
+      .colors.x-hide {
+        width: 116%;
+        margin-left: -8%;
+      }
+    }
+
+    .spec-content .f > .d:nth-child(3) {
+      .colors.x-hide {
+        width: 131.6%;
+        margin-left: -16%;
+      }
+    }
+
+    .spec-content .f li:nth-child(2) {
+      margin-right: 0;
+    }
+  }
+}
