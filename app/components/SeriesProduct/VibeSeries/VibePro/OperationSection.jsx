@@ -15,7 +15,7 @@ const OPERATION_CARDS = [
   },
   {
     id: 'lock',
-    title: 'Lock',
+    title: 'Lock/Unlock',
     clickText: 'Click',
     clickNum: 'x3',
     img: () => VIBE_PRO_ASSETS.opUiLock,
