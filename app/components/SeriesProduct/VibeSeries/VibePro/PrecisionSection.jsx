@@ -1,4 +1,7 @@
+import {useEffect, useRef} from 'react';
 import {VIBE_PRO_ASSETS} from './constants';
+
+const MOBILE_MQ = '(max-width: 1023px)';
 
 const CARDS = [
   {
@@ -21,6 +24,81 @@ const CARDS = [
   },
 ];
 
+/**
+ * PC/Mob 按媒体查询只拉一路；进视口再 load + play，断点变化时重新选型。
+ */
+function AdaptivePrecisionVideo({srcPc, srcMob}) {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.muted = true;
+    video.playsInline = true;
+
+    let hasLoaded = false;
+
+    const ensureLoad = () => {
+      if (hasLoaded) return;
+      hasLoaded = true;
+      video.load();
+    };
+
+    const tryPlay = () => {
+      ensureLoad();
+      video.muted = true;
+      video.play()?.catch(() => {});
+    };
+
+    const onBreakpointChange = () => {
+      if (!hasLoaded) return;
+      const shouldPlay = !video.paused;
+      video.load();
+      if (shouldPlay) tryPlay();
+    };
+
+    const mql = window.matchMedia(MOBILE_MQ);
+    mql.addEventListener('change', onBreakpointChange);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          tryPlay();
+        } else if (!video.paused) {
+          video.pause();
+        }
+      },
+      {threshold: 0.1, rootMargin: '160px 0px'},
+    );
+
+    observer.observe(video);
+
+    return () => {
+      observer.disconnect();
+      mql.removeEventListener('change', onBreakpointChange);
+    };
+  }, [srcPc, srcMob]);
+
+  return (
+    <video
+      ref={videoRef}
+      className="product-vibe-pro-precision__video"
+      muted
+      loop
+      playsInline
+      preload="none"
+    >
+      <source src={srcMob} type="video/mp4" media={MOBILE_MQ} />
+      <source
+        src={srcPc}
+        type="video/mp4"
+        media="(min-width: 1024px)"
+      />
+    </video>
+  );
+}
+
 export function PrecisionSection() {
   return (
     <section className="product-vibe-pro-precision">
@@ -37,21 +115,9 @@ export function PrecisionSection() {
               key={card.id}
               className="product-vibe-pro-precision__card to-top"
             >
-              <video
-                className="product-vibe-pro-precision__video s-hide"
-                src={card.videoPc()}
-                autoPlay
-                muted
-                loop
-                playsInline
-              />
-              <video
-                className="product-vibe-pro-precision__video x-hide"
-                src={card.videoMob()}
-                autoPlay
-                muted
-                loop
-                playsInline
+              <AdaptivePrecisionVideo
+                srcPc={card.videoPc()}
+                srcMob={card.videoMob()}
               />
               <h3 className="product-vibe-pro-precision__card-title">
                 {card.title}
